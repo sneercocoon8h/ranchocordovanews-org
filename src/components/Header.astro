@@ -1,0 +1,52 @@
+---
+import { nav, site } from "../../site.config.mjs";
+
+interface Props {
+  pathname: string;
+  home?: boolean;
+}
+
+const { pathname, home = false } = Astro.props;
+
+function current(item: { match: string[] }) {
+  return item.match.some((prefix) => pathname === prefix || pathname.startsWith(prefix));
+}
+---
+
+<div class="topbar">
+  <nav aria-label="Newsroom">
+    <ul class="utility">
+      <li><a href="/about/" aria-current={pathname.startsWith("/about/") ? "page" : undefined}>About</a></li>
+      <li><a href="/masthead/" aria-current={pathname.startsWith("/masthead/") ? "page" : undefined}>Masthead</a></li>
+      <li><a href="/standards/" aria-current={pathname.startsWith("/standards/") ? "page" : undefined}>Standards</a></li>
+    </ul>
+  </nav>
+  <button type="button" class="theme-toggle" data-theme-toggle hidden>Dark</button>
+</div>
+<header class="masthead">
+  <div class="brand">
+    {home ? (
+      <p class="wordmark">
+        <span class="visually-hidden">{site.name}</span>
+        <span class="wordmark-place" aria-hidden="true">{site.city}</span>
+        <span class="wordmark-news" aria-hidden="true">News</span>
+      </p>
+    ) : (
+      <a class="wordmark" href="/">
+        <span class="visually-hidden">{site.name}</span>
+        <span class="wordmark-place" aria-hidden="true">{site.city}</span>
+        <span class="wordmark-news" aria-hidden="true">News</span>
+      </a>
+    )}
+    <p class="brand-note"><em>Independent local news</em><span class="edition">{site.city}, {site.region}</span></p>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Sections">
+  <ul>
+    {nav.map((item) => (
+      <li class:list={[{ "nav-cta": item.cta }]}>
+        <a href={item.href} aria-current={current(item) ? "page" : undefined}>{item.label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

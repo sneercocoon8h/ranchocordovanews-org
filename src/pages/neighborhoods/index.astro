@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+import CardMedia from "../../components/CardMedia.astro";
+import { neighborhoods, site } from "../../../site.config.mjs";
+import { labelInfo, placeLabels, publishedStories } from "../../lib/content.js";
+
+const stories = await publishedStories();
+const description = `Neighborhood tags for ${site.city}: Anatolia / Sunridge, Villages of Zinfandel / Stone Creek, Mather, Cordova Meadows / Lincoln Village, Folsom Blvd Corridor, and Gold River Border.`;
+---
+
+<Base title={`Neighborhoods | ${site.name}`} description={description} path="/neighborhoods/">
+  <article class="sheet prose">
+    <p class="kicker">Places</p>
+    <h1>Neighborhoods</h1>
+    <p class="lead">These tags sort coverage by place inside {site.city}. A chip shows and hides the cards. Each place also has its own page. No story is attached until one is published with that tag.</p>
+    <div data-filter-root>
+      <div class="chips" role="group" aria-label="Filter neighborhoods">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {neighborhoods.map((place) => (
+          <button type="button" data-filter={place.slug} aria-pressed="false">{place.label}</button>
+        ))}
+      </div>
+      <div class="beat-grid">
+        {neighborhoods.map((place) => (
+          <article class="slot-card" data-tag={place.slug}>
+            <p class="labels"><span class="label label-soon">Place</span></p>
+            <h2><a href={`/neighborhoods/${place.slug}/`}>{place.label}</a></h2>
+            <p>Stories tagged {place.label} will be listed on this card’s page.</p>
+            <p class="tag">{place.label}</p>
+          </article>
+        ))}
+      </div>
+      {stories.length ? (
+        <div class="beat-grid" style="margin-top: 1.5rem">
+          {stories.filter((story) => story.data.neighborhoods.length).map((story) => (
+            <article class="slot-card" data-tag={story.data.neighborhoods.join(" ")}>
+              <CardMedia src={story.data.image} alt={story.data.image_alt} credit={story.data.image_credit} />
+              <p class="labels"><span class:list={["label", labelInfo(story.data.label).className]}>{labelInfo(story.data.label).name}</span></p>
+              <h3><a href={`/stories/${story.id}/`}>{story.data.title}</a></h3>
+              {story.data.dek ? <p>{story.data.dek}</p> : null}
+              <p class="tag">{placeLabels(story.data.neighborhoods).join(" · ")}</p>
+            </article>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import ContactBlock from "../components/ContactBlock.astro";
+import PolicySummary from "../components/PolicySummary.astro";
+import { site } from "../../site.config.mjs";
+import { allAuthors } from "../lib/content.js";
+
+const authors = await allAuthors();
+const description = `Who is responsible for ${site.name}, and how to reach the newsroom.`;
+---
+
+<Base title={`Masthead | ${site.name}`} description={description} path="/masthead/">
+  <article class="sheet measure prose">
+    <p class="kicker">Newsroom</p>
+    <h1>Masthead</h1>
+    <p>Who is responsible for {site.name}. The editor is accountable for what we publish, including corrections.</p>
+    <ul class="staff-list">
+      {authors.map((author) => (
+        <li>
+          <strong><a href={`/authors/${author.id}/`}>{author.data.name}</a></strong>
+          {author.data.role ? ` — ${author.data.role}` : ""}
+          {author.data.photo ? null : <span> — [TO FILL: photo]</span>}
+        </li>
+      ))}
+      <li>[TO FILL: other staff, or remove this line if the masthead is complete.]</li>
+    </ul>
+    <PolicySummary />
+    <ContactBlock />
+  </article>
+</Base>

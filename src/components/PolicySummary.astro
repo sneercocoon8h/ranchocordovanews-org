@@ -1,0 +1,33 @@
+---
+import { labels, site } from "../../site.config.mjs";
+---
+
+<h2 id="corrections">Corrections policy</h2>
+<p>We correct errors promptly and in the open. A correction is a dated note on the story. It says what was wrong and what is right. We do not silently change a name, number, date, title, quote, or the description of an event. A wording fix that does not change the meaning may be made without a note. An update that adds new information is labeled with when it was added. An error gets a correction.</p>
+<p>To request a correction, email <a href={`mailto:${site.founderEmail}?subject=Correction`}>{site.founderEmail}</a> with the subject “Correction.” Name the story, the statement you believe is wrong, and the document or other source that supports the correction.</p>
+
+<h2 id="conflicts">Conflict-of-interest rules</h2>
+<p>Staff disclose financial interests, relationships, and affiliations that a reasonable reader would consider relevant to a story. That includes a financial stake in a company, property, or public decision the story covers, and a close personal or professional tie to a person or organization in the story.</p>
+<p>When a conflict exists, we disclose it in the story, or the journalist steps back and someone else does the reporting. No party, advertiser, donor, sponsor, or official assigns, edits, or kills a story. Money does not buy a headline, a delay, or an omission.</p>
+<p class="disclosure-note">[TO FILL: current disclosures, or leave this note until there is something to disclose.]</p>
+
+<h2 id="ethics">Ethics</h2>
+<p>We confirm facts before we publish them. The first place we look is the primary record: agendas, minutes, ordinances, staff reports, budgets, contracts, and other public documents. We link those documents when we can. We do not invent quotes, and we do not attribute our own conclusions to an unnamed official.</p>
+<p>We prefer named sources. Anonymity is granted only when the source faces a real risk of harm, retaliation, or serious damage, and the information matters to the public. The editor has to know who the source is. We do not publish the identity of a confidential source.</p>
+<p>A person or institution at the center of a critical story gets a reasonable chance to respond before we publish. If they decline or do not respond, we say so.</p>
+<p>We do not endorse candidates or political parties. Staff do not do political work for campaigns we cover. AI tools may help organize documents. A person verifies every fact, and a person writes and edits every story we publish.</p>
+
+<h2 id="labels">Labels explained</h2>
+<p>Every item carries a label so a reader can tell what it is. The words are the label.</p>
+<ul>
+  {Object.entries(labels).map(([slug, label]) => (
+    <li>
+      <strong>{label.name}.</strong>
+      {slug === "original-reporting" && " A staff story built from the public record and other reporting."}
+      {slug === "press-release" && " Material an agency, business, or group sent to the newsroom. It is not original reporting."}
+      {slug === "community-submission" && " A letter, announcement, or event notice from a resident or local group. It is not news reporting."}
+      {slug === "sponsor" && " A paid placement, kept apart from stories. A sponsor does not assign, edit, or kill a story."}
+    </li>
+  ))}
+</ul>
+<p>The full text of these rules is on the <a href="/standards/">standards</a> page.</p>

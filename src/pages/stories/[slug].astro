@@ -1,0 +1,84 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import CardMedia from "../../components/CardMedia.astro";
+import PublicRecord from "../../components/PublicRecord.astro";
+import { site } from "../../../site.config.mjs";
+import {
+  allAuthors,
+  deskLabel,
+  findAuthor,
+  formatDate,
+  isoDate,
+  labelInfo,
+  placeLabels,
+  publishedStories,
+} from "../../lib/content.js";
+
+export async function getStaticPaths() {
+  const stories = await publishedStories();
+  const authors = await allAuthors();
+  return stories.map((story) => ({
+    params: { slug: story.id },
+    props: { story, authors },
+  }));
+}
+
+const { story, authors } = Astro.props;
+const { Content } = await render(story);
+const author = findAuthor(authors, story.data.author);
+const label = labelInfo(story.data.label);
+const published = isoDate(story.data.date);
+const modified = isoDate(story.data.updated || story.data.date);
+const path = `/stories/${story.id}/`;
+const canonical = new URL(path, site.origin).href;
+const places = placeLabels(story.data.neighborhoods);
+const article = {
+  "@type": "NewsArticle",
+  "@id": `${canonical}#article`,
+  headline: story.data.title,
+  description: story.data.dek,
+  dateline: site.dateline,
+  datePublished: published,
+  dateModified: modified,
+  isAccessibleForFree: true,
+  mainEntityOfPage: canonical,
+  author: {
+    "@type": "Person",
+    name: author?.data.name || site.name,
+    ...(author ? { url: new URL(`/authors/${author.id}/`, site.origin).href } : {}),
+  },
+  publisher: { "@id": new URL("/#organization", site.origin).href },
+  ...(story.data.image ? { image: new URL(story.data.image, site.origin).href } : {}),
+};
+---
+
+<Base title={`${story.data.title} | ${site.name}`} description={story.data.dek || story.data.title} path={path} extraGraph={[article]}>
+  <article class="sheet measure prose">
+    <p class="labels"><span class:list={["label", label.className]}>{label.name}</span></p>
+    <h1>{story.data.title}</h1>
+    <p class="dateline">{site.dateline}</p>
+    <p class="byline">
+      By {author ? <a href={`/authors/${author.id}/`}>{author.data.name}</a> : site.name}
+    </p>
+    <p class="slot-meta">
+      <time datetime={published}>{formatDate(published)}</time>
+      {modified && modified !== published ? (
+        <>
+          {" · Updated "}
+          <time datetime={modified}>{formatDate(modified)}</time>
+        </>
+      ) : null}
+      {" · "}
+      {deskLabel(story.data.desk)}
+      {places.length ? ` · ${places.join(", ")}` : ""}
+    </p>
+    {story.data.dek ? <p class="lead">{story.data.dek}</p> : null}
+    <PublicRecord record={story.data.public_record} />
+    <CardMedia figureClass="story-figure" src={story.data.image} alt={story.data.image_alt} credit={story.data.image_credit} />
+    <div class="story-body">
+      <Content />
+    </div>
+    {story.data.tags.length ? <p class="tag">{story.data.tags.join(" · ")}</p> : null}
+  </article>
+</Base>

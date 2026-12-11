@@ -1,0 +1,25 @@
+---
+import { site } from "../../site.config.mjs";
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const action = (site.newsletter_action_url || "").trim();
+const open = action.length > 0;
+---
+
+<form
+  class="newsletter"
+  aria-labelledby={id}
+  action={open ? action : undefined}
+  method={open ? "post" : undefined}
+>
+  <h2 id={id}>Newsletter</h2>
+  <p>{site.newsletterCta}</p>
+  {open ? null : <p>Newsletter opens at launch</p>}
+  <label for={`${id}-email`}>Email</label>
+  <input id={`${id}-email`} name="email" type="email" autocomplete="email" required={open} disabled={!open} />
+  <button type="submit" disabled={!open}>{open ? "Subscribe" : "Newsletter opens at launch"}</button>
+</form>

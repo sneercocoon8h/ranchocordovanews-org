@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import IntakeForm from "../components/IntakeForm.astro";
+import { site } from "../../site.config.mjs";
+
+const description = `Send a press release to ${site.name} only if it has a clear ${site.city} angle. Published releases stay labeled Press release.`;
+---
+
+<Base title={`Press releases | ${site.name}`} description={description} path="/press-releases/">
+  <article class="sheet measure prose">
+    <p class="kicker">Submissions</p>
+    <h1>Press releases</h1>
+    <p class="lead">Send a release only if it has a clear {site.city} angle: a local vote, a local address, a local public document, or a local effect a resident can check.</p>
+    <p>Put the {site.city} connection in the first lines. Link the underlying document if you have one. You can also email <a href={`mailto:${site.email}?subject=Press%20release`}>{site.email}</a>.</p>
+    <IntakeForm kind="press-release" id="intake" />
+    <p>A release we publish is labeled Press release. It is not original reporting. We may not publish it. A pitch with no {site.city} angle will not run.</p>
+    <p>The <a href="/story-template/">story template</a> shows where that label sits. The rule is also under <a href="/standards/#labels">story labels</a>.</p>
+  </article>
+</Base>

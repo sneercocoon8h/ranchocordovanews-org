@@ -1,0 +1,10 @@
+---
+import SectionIndex from "../components/SectionIndex.astro";
+import { sections } from "../../site.config.mjs";
+
+const section = sections.find((item) => item.slug === "city-hall");
+---
+
+<SectionIndex section={section}>
+  <p>Council agendas, minutes, and video, plus the other record links, are on the <a href="/records/">records hub</a>. The <a href="/city-council/">City Council</a> desk keeps that tag.</p>
+</SectionIndex>

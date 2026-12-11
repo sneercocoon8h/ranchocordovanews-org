@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../../site.config.mjs";
+---
+
+<Base title={`Page not found | ${site.name}`} description="That address is not on this site." path="/404.html">
+  <article class="sheet measure prose">
+    <p class="kicker">Not found</p>
+    <h1>This page is not in the paper.</h1>
+    <p>The address may be mistyped, or the page does not exist.</p>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/city-hall/">City Hall &amp; Budgets</a></li>
+      <li><a href="/growth-transit/">Growth &amp; Transit</a></li>
+      <li><a href="/records/">Records</a></li>
+      <li><a href="/neighborhoods/">Neighborhoods</a></li>
+      <li><a href="/tips/">Send a tip</a></li>
+      <li><a href="/standards/">Standards</a></li>
+    </ul>
+  </article>
+</Base>

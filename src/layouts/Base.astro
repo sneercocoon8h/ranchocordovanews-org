@@ -1,0 +1,112 @@
+---
+import { site } from "../../site.config.mjs";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  pageType?: string;
+  extraGraph?: Record<string, unknown>[];
+  home?: boolean;
+}
+
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  pageType = "WebPage",
+  extraGraph = [],
+  home = false,
+} = Astro.props;
+
+const canonical = new URL(path, site.origin).href;
+const image = new URL("/og.png", site.origin).href;
+const orgId = new URL("/#organization", site.origin).href;
+const siteId = new URL("/#website", site.origin).href;
+const graph = [
+  {
+    "@type": "NewsMediaOrganization",
+    "@id": orgId,
+    name: site.name,
+    url: new URL("/", site.origin).href,
+    email: site.email,
+    publishingPrinciples: new URL("/standards/", site.origin).href,
+    masthead: new URL("/masthead/", site.origin).href,
+    ethicsPolicy: new URL("/standards/", site.origin).href,
+    areaServed: { "@type": "City", name: site.city },
+  },
+  {
+    "@type": "WebSite",
+    "@id": siteId,
+    url: new URL("/", site.origin).href,
+    name: site.name,
+    publisher: { "@id": orgId },
+    inLanguage: "en-US",
+  },
+  {
+    "@type": pageType,
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    isPartOf: { "@id": siteId },
+    inLanguage: "en-US",
+  },
+  ...extraGraph,
+];
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": graph,
+}).replace(/</g, "\\u003c");
+const pathname = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="author" content={site.founderName} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={`Nameplate for ${site.name}, independent local news in ${site.city}, ${site.region}.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-text.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline src="/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/launch.css" />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header pathname={pathname} home={home} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer pathname={pathname} />
+    <script is:inline src="/js/theme.js"></script>
+    <script is:inline src="/js/site.js"></script>
+  </body>
+</html>

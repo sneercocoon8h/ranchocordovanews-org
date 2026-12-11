@@ -1,0 +1,55 @@
+---
+import { desks, deskHref, site } from "../../site.config.mjs";
+import Newsletter from "./Newsletter.astro";
+
+interface Props {
+  pathname: string;
+}
+
+const { pathname } = Astro.props;
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="colophon">
+  <div class="sheet colophon-frame">
+    <div class="colophon-inner">
+      <div class="footer-grid">
+        <div>
+          <p class="colophon-name">{site.name}</p>
+          <p>Independent, nonpartisan, document-driven local news for {site.city}, {site.region}.</p>
+          <p>{site.founderName}, founder and editor</p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        <nav class="footer-nav" aria-label="About and contact">
+          <h2>Newsroom</h2>
+          <ul>
+            <li><a href="/about/" aria-current={pathname.startsWith("/about/") ? "page" : undefined}>About</a></li>
+            <li><a href="/masthead/" aria-current={pathname.startsWith("/masthead/") ? "page" : undefined}>Masthead</a></li>
+            <li><a href="/authors/" aria-current={pathname.startsWith("/authors/") ? "page" : undefined}>Authors</a></li>
+            <li><a href="/standards/" aria-current={pathname.startsWith("/standards/") ? "page" : undefined}>Standards</a></li>
+            <li><a href="/tips/" aria-current={pathname.startsWith("/tips/") ? "page" : undefined}>Tips and contact</a></li>
+            <li><a href="/support/">Support</a></li>
+            <li><a href="/advertise/" aria-current={pathname.startsWith("/advertise/") ? "page" : undefined}>Advertise</a></li>
+            <li><a href="/press-releases/" aria-current={pathname.startsWith("/press-releases/") ? "page" : undefined}>Press releases</a></li>
+            <li><a href="/story-template/" aria-current={pathname.startsWith("/story-template/") ? "page" : undefined}>Story template</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-nav" aria-label="Coverage">
+          <h2>Desks</h2>
+          <ul>
+            {desks.map((desk) => (
+              <li>
+                <a href={deskHref(desk)}>{desk.label}</a>
+              </li>
+            ))}
+            <li><a href="/neighborhoods/" aria-current={pathname.startsWith("/neighborhoods/") ? "page" : undefined}>Neighborhoods</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-newsletter">
+        <Newsletter id="newsletter-footer" />
+      </div>
+      <p class="legal">© {year} {site.name}. This preview is not in search engines yet.</p>
+    </div>
+  </div>
+</footer>

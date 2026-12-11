@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import CardMedia from "../components/CardMedia.astro";
+import { desks, sections, site } from "../../site.config.mjs";
+import { labelInfo, publishedStories, storiesForDesks } from "../lib/content.js";
+
+export async function getStaticPaths() {
+  const stories = await publishedStories();
+  const tagDesks = desks.filter((desk) => !desk.href);
+  return tagDesks.map((desk) => ({
+    params: { desk: desk.slug },
+    props: {
+      desk,
+      stories: storiesForDesks(stories, [desk.slug]),
+    },
+  }));
+}
+
+const { desk, stories } = Astro.props;
+const section = sections.find((item) => item.slug === desk.section);
+const description = desk.summary;
+---
+
+<Base title={`${desk.label} | ${site.name}`} description={description} path={`/${desk.slug}/`}>
+  <article class="sheet measure prose">
+    <p class="kicker">{desk.kicker}</p>
+    <h1>{desk.label}</h1>
+    <p class="lead">{desk.summary}</p>
+    {section ? <p>This desk sits in <a href={section.href}>{section.label}</a>.</p> : null}
+    {stories.length ? (
+      <div class="beat-grid">
+        {stories.map((story) => (
+          <article class="slot-card">
+            <CardMedia src={story.data.image} alt={story.data.image_alt} credit={story.data.image_credit} />
+            <p class="labels"><span class:list={["label", labelInfo(story.data.label).className]}>{labelInfo(story.data.label).name}</span></p>
+            <h2><a href={`/stories/${story.id}/`}>{story.data.title}</a></h2>
+            {story.data.dek ? <p>{story.data.dek}</p> : null}
+            <p class="slot-meta">{story.data.tags.join(" · ")}</p>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p>No stories on this desk yet. A placeholder is not a story.</p>
+    )}
+    <p>Have a document that belongs on this desk? <a href="/tips/">Send a tip</a>.</p>
+  </article>
+</Base>

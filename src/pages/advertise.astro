@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import { formatRate, site, sponsorTiers } from "../../site.config.mjs";
+
+const description = `Founding sponsor slots at ${site.name}. Sponsors are labeled Sponsor and do not control coverage. Rates are on request until they are set.`;
+---
+
+<Base title={`Advertise | ${site.name}`} description={description} path="/advertise/">
+  <article class="sheet measure prose">
+    <p class="kicker">Sponsors</p>
+    <h1>Advertise</h1>
+    <p class="lead">Founding Sponsor Slot Open — Reach engaged {site.city} residents alongside nonpartisan civic reporting.</p>
+    <h2>Founding sponsor tiers</h2>
+    <p>Each tier is a flat monthly rate. A rate stays “Rate on request” until it is set in the site config. These are sponsorships, not stories.</p>
+    {sponsorTiers.map((tier) => (
+      <section>
+        <h3>{tier.name}</h3>
+        <p>{tier.detail}</p>
+        <p class="slot-meta">{formatRate(tier.rate)} · monthly</p>
+      </section>
+    ))}
+    <h2 id="firewall">Editorial firewall</h2>
+    <p>A paid placement says Sponsor on it. It is not labeled Original reporting, and it does not sit inside a story as if the newsroom wrote it.</p>
+    <p>A sponsor does not assign, edit, delay, or kill a story. A sponsor does not see a story before readers do. Coverage decisions stay with the editor. The same rule is on the <a href="/standards/#labels">standards page</a> and under <a href="/standards/#independence">independence and funding</a>.</p>
+    <p>News copy and sponsor copy are written separately. A sponsor slot can be declined. Taking the money does not buy a headline.</p>
+    <p>To ask about a slot, email <a href={`mailto:${site.email}?subject=Sponsorship`}>{site.email}</a>.</p>
+  </article>
+</Base>

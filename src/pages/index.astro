@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+import Newsletter from "../components/Newsletter.astro";
+import SponsorSlot from "../components/SponsorSlot.astro";
+import CardMedia from "../components/CardMedia.astro";
+import { site, explainers } from "../../site.config.mjs";
+import { deskLabel, findAuthor, labelInfo, placeLabels, publishedStories, allAuthors } from "../lib/content.js";
+
+const stories = await publishedStories();
+const authors = await allAuthors();
+const [lead, ...rest] = stories;
+const description = `${site.name} is an independent, nonpartisan newsroom for ${site.city}, ${site.region}. The first explainers are planned. No reported story is published yet unless it appears below.`;
+---
+
+<Base title={`${site.name} | City Council & Local News`} description={description} path="/" home={true}>
+  <article class="sheet front">
+    <header class="front-intro">
+      <p class="kicker">Launching soon</p>
+      <h1>The paper is laid out. The stories are not.</h1>
+      <p>{site.name} is an independent, nonpartisan watchdog for {site.city}, {site.region}. We will cover city hall, growth, schools, public safety, and business from the public record. The four explainers below are planned. None of them is a reported story, and none of them states a figure.</p>
+    </header>
+    <Newsletter id="newsletter-home" />
+    {lead ? (
+      <div class="lead-grid">
+        <article class="lead-slot">
+          <CardMedia src={lead.data.image} alt={lead.data.image_alt} credit={lead.data.image_credit} />
+          <p class="labels"><span class:list={["label", labelInfo(lead.data.label).className]}>{labelInfo(lead.data.label).name}</span></p>
+          <h2><a href={`/stories/${lead.id}/`}>{lead.data.title}</a></h2>
+          <p class="byline">
+            By {findAuthor(authors, lead.data.author)
+              ? <a href={`/authors/${findAuthor(authors, lead.data.author).id}/`}>{findAuthor(authors, lead.data.author).data.name}</a>
+              : site.name}
+          </p>
+          {lead.data.dek ? <p>{lead.data.dek}</p> : null}
+          <p class="slot-meta">{deskLabel(lead.data.desk)}{placeLabels(lead.data.neighborhoods).length ? ` · ${placeLabels(lead.data.neighborhoods).join(", ")}` : ""}</p>
+        </article>
+        {rest.length ? (
+          <div class="rail">
+            {rest.slice(0, 4).map((story) => (
+              <article class="slot">
+                <CardMedia src={story.data.image} alt={story.data.image_alt} credit={story.data.image_credit} />
+                <p class="labels"><span class:list={["label", labelInfo(story.data.label).className]}>{labelInfo(story.data.label).name}</span></p>
+                <h3><a href={`/stories/${story.id}/`}>{story.data.title}</a></h3>
+                {story.data.dek ? <p>{story.data.dek}</p> : null}
+              </article>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    ) : null}
+    <section class="desk" aria-labelledby="explainers">
+      <div class="desk-head">
+        <h2 id="explainers">Upcoming explainers</h2>
+      </div>
+      <div class="seed-grid">
+        {explainers.map((item) => (
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Upcoming explainer</span></p>
+            <h3>{item.title}</h3>
+            <p>{item.dek}</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <SponsorSlot />
+    <section class="desk" aria-labelledby="latest">
+      <div class="desk-head">
+        <h2 id="latest">Latest</h2>
+      </div>
+      {stories.length ? (
+        <ul class="latest">
+          {stories.map((story) => (
+            <li>
+              <a class:list={[{ "has-image": Boolean(story.data.image) }]} href={`/stories/${story.id}/`}>
+                {story.data.image ? <img class="latest-image" src={story.data.image} alt={story.data.image_alt || ""} /> : null}
+                <span>
+                  <span class:list={["label", labelInfo(story.data.label).className]}>{labelInfo(story.data.label).name}</span>
+                  <span class="latest-title">{story.data.title}</span>
+                  {story.data.dek ? <span class="latest-dek">{story.data.dek}</span> : null}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No stories have been published.</p>
+      )}
+    </section>
+  </article>
+</Base>

@@ -1,0 +1,225 @@
+# Pages CMS. Media uploads land in public/uploads and are written as /uploads/...
+# Dropdown values match site.config.mjs. Keep the two lists the same.
+
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: stories
+    label: Stories
+    type: collection
+    path: src/content/stories
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, draft, label, desk]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: dek
+        label: Dek
+        type: text
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updated
+        label: Updated
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: author
+        label: Author
+        type: reference
+        options:
+          collection: authors
+      - name: desk
+        label: Desk
+        type: select
+        required: true
+        options:
+          values:
+            - { value: city-council, label: City Council }
+            - { value: public-safety, label: Public Safety }
+            - { value: schools, label: Schools }
+            - { value: growth-housing, label: Growth & Housing }
+            - { value: business, label: Business }
+            - { value: transportation, label: Transportation }
+            - { value: records, label: Records }
+            - { value: opinion, label: Opinion }
+            - { value: community, label: Community }
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: neighborhoods
+        label: Neighborhoods
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: anatolia-sunridge, label: Anatolia / Sunridge }
+            - { value: villages-zinfandel-stone-creek, label: Villages of Zinfandel / Stone Creek }
+            - { value: mather, label: Mather }
+            - { value: cordova-meadows-lincoln-village, label: Cordova Meadows / Lincoln Village }
+            - { value: folsom-blvd-corridor, label: Folsom Blvd Corridor }
+            - { value: gold-river-border, label: Gold River Border }
+      - name: label
+        label: Label
+        type: select
+        required: true
+        options:
+          values:
+            - { value: original-reporting, label: Original reporting }
+            - { value: press-release, label: Press release }
+            - { value: community-submission, label: Community submission }
+            - { value: sponsor, label: Sponsor }
+      - name: image
+        label: Image
+        type: image
+      - name: image_alt
+        label: Image alt text
+        type: string
+      - name: image_credit
+        label: Image credit
+        type: string
+      - name: public_record
+        label: Public record
+        type: object
+        fields:
+          - name: source_title
+            label: Source document title
+            type: string
+          - name: source_id
+            label: Source document ID
+            type: string
+          - name: direct_link
+            label: Direct link
+            type: string
+          - name: deadline_date
+            label: Action / comment deadline date
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: deadline_time
+            label: Deadline time
+            type: string
+          - name: deadline_location
+            label: Deadline location or Zoom link
+            type: string
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+        description: Checked files are not built and do not appear on the site.
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: authors
+    label: Authors
+    type: collection
+    path: src/content/authors
+    filename: "{primary}.md"
+    view:
+      primary: name
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: role
+        label: Role
+        type: string
+      - name: bio
+        label: Bio
+        type: text
+      - name: email
+        label: Email
+        type: string
+      - name: photo
+        label: Photo
+        type: image
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: community
+    label: Community posts
+    type: collection
+    path: src/content/community
+    filename: "{primary}.md"
+    view:
+      primary: title
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: submitter
+        label: Submitter
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: neighborhoods
+        label: Neighborhoods
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: anatolia-sunridge, label: Anatolia / Sunridge }
+            - { value: villages-zinfandel-stone-creek, label: Villages of Zinfandel / Stone Creek }
+            - { value: mather, label: Mather }
+            - { value: cordova-meadows-lincoln-village, label: Cordova Meadows / Lincoln Village }
+            - { value: folsom-blvd-corridor, label: Folsom Blvd Corridor }
+            - { value: gold-river-border, label: Gold River Border }
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: records
+    label: Records projects
+    type: collection
+    path: src/content/records
+    filename: "{primary}.md"
+    view:
+      primary: name
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: status
+        label: Status
+        type: string
+      - name: last_update
+        label: Last update
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: source_url
+        label: Source URL
+        type: string
+      - name: notes
+        label: Notes
+        type: text
+      - name: body
+        label: Body
+        type: rich-text

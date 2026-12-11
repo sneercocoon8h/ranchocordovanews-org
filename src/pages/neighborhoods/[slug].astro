@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+import CardMedia from "../../components/CardMedia.astro";
+import { neighborhoods, site } from "../../../site.config.mjs";
+import { labelInfo, publishedStories } from "../../lib/content.js";
+
+export async function getStaticPaths() {
+  const stories = await publishedStories();
+  return neighborhoods.map((place) => ({
+    params: { slug: place.slug },
+    props: {
+      place,
+      stories: stories.filter((story) => story.data.neighborhoods.includes(place.slug)),
+    },
+  }));
+}
+
+const { place, stories } = Astro.props;
+const description = `Coverage tagged ${place.label} in ${site.city}.`;
+---
+
+<Base title={`${place.label} | ${site.name}`} description={description} path={`/neighborhoods/${place.slug}/`}>
+  <article class="sheet measure prose">
+    <p class="kicker">Neighborhood</p>
+    <h1>{place.label}</h1>
+    <p class="lead">Stories about {place.label} will be listed here when they are published. This page does not describe the place beyond its name.</p>
+    {stories.length ? (
+      <div class="beat-grid">
+        {stories.map((story) => (
+          <article class="slot-card">
+            <CardMedia src={story.data.image} alt={story.data.image_alt} credit={story.data.image_credit} />
+            <p class="labels"><span class:list={["label", labelInfo(story.data.label).className]}>{labelInfo(story.data.label).name}</span></p>
+            <h2><a href={`/stories/${story.id}/`}>{story.data.title}</a></h2>
+            {story.data.dek ? <p>{story.data.dek}</p> : null}
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p>No stories are tagged {place.label} yet.</p>
+    )}
+    <p><a href="/neighborhoods/">All neighborhoods</a></p>
+  </article>
+</Base>

@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import ContactBlock from "../../components/ContactBlock.astro";
+import PolicySummary from "../../components/PolicySummary.astro";
+import { site } from "../../../site.config.mjs";
+import { allAuthors } from "../../lib/content.js";
+
+const authors = await allAuthors();
+const description = `Authors at ${site.name}.`;
+---
+
+<Base title={`Authors | ${site.name}`} description={description} path="/authors/">
+  <article class="sheet measure prose">
+    <p class="kicker">Newsroom</p>
+    <h1>Authors</h1>
+    <p>People who write for {site.name}. A biography stays short until the person fills it in. We do not invent a résumé.</p>
+    <ul class="staff-list">
+      {authors.map((author) => (
+        <li>
+          <h2><a href={`/authors/${author.id}/`}>{author.data.name}</a></h2>
+          {author.data.role ? <p>{author.data.role}</p> : null}
+          {author.data.bio ? <p>{author.data.bio}</p> : <p>[TO FILL: biography]</p>}
+        </li>
+      ))}
+    </ul>
+    <PolicySummary />
+    <ContactBlock />
+  </article>
+</Base>

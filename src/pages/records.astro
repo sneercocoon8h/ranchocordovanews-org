@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/Base.astro";
+import CardMedia from "../components/CardMedia.astro";
+import { site } from "../../site.config.mjs";
+import { formatDate, labelInfo, publishedStories, recordsProjects, storiesForDesks } from "../lib/content.js";
+
+const projects = await recordsProjects();
+const stories = storiesForDesks(await publishedStories(), ["records"]);
+const description = `Public records for ${site.city}: council agendas, county planning lookup, and park district board packets.`;
+
+const sources = [
+  {
+    name: "Rancho Cordova City Council agendas, minutes, and video",
+    href: "https://ranchocordovaca.portal.civicclerk.com/",
+    note: "The city’s CivicClerk portal for council agendas, minutes, and video.",
+  },
+  {
+    name: "Sacramento County Planning & Environmental Review",
+    href: "https://planning.saccounty.gov/us/en/planning-environmental-review.html",
+    note: "County planning division. The county says this covers the unincorporated county, not projects inside a city.",
+  },
+  {
+    name: "Sacramento County interactive zoning map",
+    href: "https://generalmap.gis.saccounty.gov/JSViewer/county_portal.html",
+    note: "Parcel viewer the county uses for zoning. Check the jurisdiction field. A city parcel is a city matter.",
+  },
+  {
+    name: "Sacramento County planning permit search",
+    href: "https://aca-prod.accela.com/SACCO/Cap/CapHome.aspx?TabName=HOME&module=Planning",
+    note: "County Accela search for planning applications.",
+  },
+  {
+    name: "Sacramento County planning projects viewer",
+    href: "https://planningdocuments.saccounty.gov/",
+    note: "County map of planning projects in the unincorporated area. It does not include city projects.",
+  },
+  {
+    name: "Cordova Recreation & Park District board packets",
+    href: "https://www.cordovarpd.gov/AgendaCenter",
+    note: "Board of Directors agenda packets and minutes.",
+  },
+];
+---
+
+<Base title={`Records | ${site.name}`} description={description} path="/records/">
+  <article class="sheet measure prose">
+    <p class="kicker">Public record</p>
+    <h1>Records</h1>
+    <p class="lead">Direct links to the documents this newsroom will read. A link here is the agency’s own page. It is not a story, and it is not our summary of what the document says.</p>
+    <ul class="records-list">
+      {sources.map((source) => (
+        <li>
+          <a href={source.href} rel="noopener noreferrer">{source.name}</a>
+          <p>{source.note}</p>
+        </li>
+      ))}
+    </ul>
+    <h2>Project tracker</h2>
+    <table class="records-table">
+      <caption class="visually-hidden">Records projects</caption>
+      <thead>
+        <tr>
+          <th scope="col">Project</th>
+          <th scope="col">Status</th>
+          <th scope="col">Last update</th>
+          <th scope="col">Source</th>
+          <th scope="col">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {projects.length === 0 ? (
+          <tr>
+            <td colspan="5">Project tracker coming soon</td>
+          </tr>
+        ) : (
+          projects.map((project) => (
+            <tr>
+              <th scope="row">{project.data.name}</th>
+              <td>{project.data.status}</td>
+              <td>{project.data.last_update ? formatDate(project.data.last_update) : ""}</td>
+              <td>{project.data.source_url ? <a href={project.data.source_url}>{project.data.source_url}</a> : ""}</td>
+              <td>{project.data.notes}</td>
+            </tr>
+          ))
+        )}
+      </tbody>
+    </table>
+    {stories.length ? (
+      <section>
+        <h2>Stories from the record</h2>
+        <div class="beat-grid">
+          {stories.map((story) => (
+            <article class="slot-card">
+              <CardMedia src={story.data.image} alt={story.data.image_alt} credit={story.data.image_credit} />
+              <p class="labels"><span class:list={["label", labelInfo(story.data.label).className]}>{labelInfo(story.data.label).name}</span></p>
+              <h3><a href={`/stories/${story.id}/`}>{story.data.title}</a></h3>
+              {story.data.dek ? <p>{story.data.dek}</p> : null}
+            </article>
+          ))}
+        </div>
+      </section>
+    ) : null}
+    <p>City council coverage is also on the <a href="/city-hall/">City Hall &amp; Budgets</a> page and the <a href="/city-council/">City Council</a> desk.</p>
+  </article>
+</Base>

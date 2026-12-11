@@ -1,0 +1,90 @@
+---
+import { site } from "../../site.config.mjs";
+
+interface Props {
+  kind: "tip" | "press-release";
+  id: string;
+}
+
+const { kind, id } = Astro.props;
+const status = Astro.url.searchParams.get("status");
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
+
+const messages: Record<string, { state: string; text: string }> = {
+  sent: { state: "success", text: "Thank you. The newsroom has that message." },
+  closed: {
+    state: "error",
+    text: `Intake is not open yet. Email ${site.email}.`,
+  },
+  invalid: {
+    state: "error",
+    text: "Check the form and try again. A message and a valid email are required.",
+  },
+  error: {
+    state: "error",
+    text: `We could not send that. Email ${site.email}.`,
+  },
+};
+const notice = status ? messages[status] : undefined;
+---
+
+<form class="intake" id={id} data-intake method="post" action="/api/submit">
+  <input type="hidden" name="kind" value={kind} />
+  {notice ? (
+    <p class="form-status" data-intake-status data-state={notice.state} role="status">{notice.text}</p>
+  ) : (
+    <p class="form-status" data-intake-status hidden role="status"></p>
+  )}
+  <p class="visually-hidden" aria-hidden="true">
+    <label>
+      Company website
+      <input type="text" name="company_website" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+  {kind === "press-release" ? (
+    <>
+      <label for={`${id}-org`}>Organization
+        <input id={`${id}-org`} name="organization" type="text" autocomplete="organization" required />
+      </label>
+      <label for={`${id}-contact`}>Contact name
+        <input id={`${id}-contact`} name="contact_name" type="text" autocomplete="name" />
+      </label>
+      <label for={`${id}-email`}>Email
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+      </label>
+      <label for={`${id}-headline`}>Headline
+        <input id={`${id}-headline`} name="headline" type="text" required />
+      </label>
+      <label for={`${id}-body`}>Release
+        <textarea id={`${id}-body`} name="body" required></textarea>
+      </label>
+      <label for={`${id}-url`}>Link to the underlying document
+        <input id={`${id}-url`} name="document_url" type="url" placeholder="https://" />
+      </label>
+    </>
+  ) : (
+    <>
+      <label for={`${id}-name`}>Name <span class="fine">(optional)</span>
+        <input id={`${id}-name`} name="name" type="text" autocomplete="name" />
+      </label>
+      <label for={`${id}-email`}>Email
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+      </label>
+      <label for={`${id}-phone`}>Phone <span class="fine">(optional)</span>
+        <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" />
+      </label>
+      <label for={`${id}-message`}>What happened
+        <textarea id={`${id}-message`} name="message" required></textarea>
+      </label>
+      <label for={`${id}-url`}>Link to a document <span class="fine">(optional)</span>
+        <input id={`${id}-url`} name="document_url" type="url" placeholder="https://" />
+      </label>
+    </>
+  )}
+  {turnstileSiteKey ? (
+    <div class="cf-turnstile" data-sitekey={turnstileSiteKey} style="margin-top: 0.9rem"></div>
+  ) : null}
+  <button type="submit">{kind === "press-release" ? "Send the release" : "Send the tip"}</button>
+  <p class="fine">This form sends an email to the newsroom. It is not a confidential channel. You can also write <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</form>
+{turnstileSiteKey ? <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer /> : null}

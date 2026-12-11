@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import CardMedia from "./CardMedia.astro";
+import { deskBySlug, deskHref, site } from "../../site.config.mjs";
+import { labelInfo, publishedStories, storiesForDesks } from "../lib/content.js";
+
+const { section } = Astro.props;
+const stories = storiesForDesks(await publishedStories(), section.desks);
+const description = section.summary;
+---
+
+<Base title={`${section.label} | ${site.name}`} description={description} path={section.href}>
+  <article class="sheet measure prose">
+    <p class="kicker">Section</p>
+    <h1>{section.label}</h1>
+    <p class="lead">{section.summary}</p>
+    <slot />
+    {stories.length ? (
+      <div class="beat-grid">
+        {stories.map((story) => (
+          <article class="slot-card">
+            <CardMedia src={story.data.image} alt={story.data.image_alt} credit={story.data.image_credit} />
+            <p class="labels"><span class:list={["label", labelInfo(story.data.label).className]}>{labelInfo(story.data.label).name}</span></p>
+            <h2><a href={`/stories/${story.id}/`}>{story.data.title}</a></h2>
+            {story.data.dek ? <p>{story.data.dek}</p> : null}
+            <p class="slot-meta">{deskBySlug(story.data.desk)?.label}</p>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p>No stories in this section yet.</p>
+    )}
+    <ul>
+      {section.desks.map((slug) => {
+        const desk = deskBySlug(slug);
+        return (
+          <li><a href={deskHref(desk)}>{desk.label}</a></li>
+        );
+      })}
+    </ul>
+  </article>
+</Base>

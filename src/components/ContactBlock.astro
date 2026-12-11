@@ -1,0 +1,14 @@
+---
+import { site } from "../../site.config.mjs";
+---
+
+<h2 id="contact">Contact</h2>
+<address>
+  {site.name}<br />
+  {site.mailingAddress}<br />
+  {site.city}, {site.region}<br />
+  <a href={`mailto:${site.email}`}>{site.email}</a><br />
+  {site.founderName}, founder and editor<br />
+  <a href={`mailto:${site.founderEmail}`}>{site.founderEmail}</a>
+</address>
+<p>Corrections go to <a href={`mailto:${site.founderEmail}?subject=Correction`}>{site.founderEmail}</a> with the subject “Correction.” The <a href="/standards/#corrections">corrections policy</a> says what happens next.</p>

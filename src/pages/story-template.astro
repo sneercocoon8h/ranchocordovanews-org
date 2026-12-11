@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../../site.config.mjs";
+
+const description = `How a ${site.name} story is filed. This page is the template, not a story.`;
+---
+
+<Base title={`Story template | ${site.name}`} description={description} path="/story-template/">
+  <article class="sheet measure prose">
+    <p class="template-banner">Template only. This is not a story. Nothing on this page happened.</p>
+    <p class="kicker">Template</p>
+    <h1>How a story is filed</h1>
+    <p class="lead">A real story is a Markdown file in the stories collection. <code>draft: true</code> keeps it off the site. The example file in the collection is marked EXAMPLE and is a draft, so it is not published.</p>
+    <p>The dateline on a published story reads {site.dateline}. The public-record box appears near the top only when its fields are filled in. An empty box is hidden.</p>
+    <h2>Fields</h2>
+    <ul>
+      <li><strong>title, dek, date, updated, author.</strong> The headline, the summary, when it ran, when it changed, and the author slug.</li>
+      <li><strong>desk.</strong> One desk: city council, public safety, schools, growth and housing, business, transportation, records, opinion, or community.</li>
+      <li><strong>tags and neighborhoods.</strong> Free tags, plus the place tags from the neighborhood list.</li>
+      <li><strong>label.</strong> Original reporting, press release, community submission, or sponsor.</li>
+      <li><strong>image, image_alt, image_credit.</strong> Optional. No image means no image box.</li>
+      <li><strong>public_record.</strong> Source document title and ID, direct link, and the action or comment deadline: date, time, and location or Zoom link.</li>
+      <li><strong>draft.</strong> True means the file is not built.</li>
+    </ul>
+    <p>Labels are explained on the <a href="/standards/#labels">standards page</a>. Staff are on the <a href="/masthead/">masthead</a>.</p>
+  </article>
+</Base>

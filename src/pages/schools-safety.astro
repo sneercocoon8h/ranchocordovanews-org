@@ -1,0 +1,10 @@
+---
+import SectionIndex from "../components/SectionIndex.astro";
+import { sections } from "../../site.config.mjs";
+
+const section = sections.find((item) => item.slug === "schools-safety");
+---
+
+<SectionIndex section={section}>
+  <p>The desks stay separate: <a href="/schools/">Schools</a> and <a href="/public-safety/">Public Safety</a>.</p>
+</SectionIndex>

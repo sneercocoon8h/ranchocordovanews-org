@@ -1,0 +1,10 @@
+---
+import SectionIndex from "../components/SectionIndex.astro";
+import { sections } from "../../site.config.mjs";
+
+const section = sections.find((item) => item.slug === "growth-transit");
+---
+
+<SectionIndex section={section}>
+  <p>The older addresses still work: <a href="/growth-housing/">Growth &amp; Housing</a> and <a href="/transportation/">Transportation</a>. <a href="/development/">/development/</a> redirects to Growth &amp; Housing.</p>
+</SectionIndex>

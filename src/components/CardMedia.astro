@@ -1,0 +1,17 @@
+---
+interface Props {
+  src?: string;
+  alt?: string;
+  credit?: string;
+  figureClass?: string;
+}
+
+const { src = "", alt = "", credit = "", figureClass = "card-media" } = Astro.props;
+---
+
+{src ? (
+  <figure class={figureClass}>
+    <img src={src} alt={alt} />
+    {credit ? <figcaption class="slot-meta">{credit}</figcaption> : null}
+  </figure>
+) : null}

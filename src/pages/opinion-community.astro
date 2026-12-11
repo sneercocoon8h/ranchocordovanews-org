@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import CardMedia from "../components/CardMedia.astro";
+import { site } from "../../site.config.mjs";
+import { labelInfo, placeLabels, publishedCommunity, publishedStories, storiesForDesks } from "../lib/content.js";
+
+const stories = storiesForDesks(await publishedStories(), ["opinion", "community"]);
+const posts = await publishedCommunity();
+const description = `Opinion, letters, and the community board at ${site.name}. These are not reported news.`;
+---
+
+<Base title={`Opinion & Community | ${site.name}`} description={description} path="/opinion-community/">
+  <article class="sheet measure prose">
+    <p class="kicker">Section</p>
+    <h1>Opinion &amp; Community</h1>
+    <p class="lead">Labeled opinion, letters, and the community board. None of this is reported news. This newsroom does not endorse candidates or parties.</p>
+    {stories.length ? (
+      <div class="beat-grid">
+        {stories.map((story) => (
+          <article class="slot-card">
+            <CardMedia src={story.data.image} alt={story.data.image_alt} credit={story.data.image_credit} />
+            <p class="labels"><span class:list={["label", labelInfo(story.data.label).className]}>{labelInfo(story.data.label).name}</span></p>
+            <h2><a href={`/stories/${story.id}/`}>{story.data.title}</a></h2>
+            {story.data.dek ? <p>{story.data.dek}</p> : null}
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p>No opinion stories are published yet.</p>
+    )}
+    <h2>Community board</h2>
+    {posts.length ? (
+      <ul class="latest">
+        {posts.map((post) => (
+          <li>
+            <a href="/community/">
+              <span class="label label-community">Community submission</span>
+              <span class="latest-title">{post.data.title}</span>
+              {placeLabels(post.data.neighborhoods).length ? <span class="latest-dek">{placeLabels(post.data.neighborhoods).join(", ")}</span> : null}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>No community submissions are published yet. The board is at <a href="/community/">Community</a>. Opinion stays at <a href="/opinion/">Opinion</a>.</p>
+    )}
+  </article>
+</Base>

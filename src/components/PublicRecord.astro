@@ -1,0 +1,44 @@
+---
+import { formatDate, hasPublicRecord } from "../lib/content.js";
+
+interface Props {
+  record?: {
+    source_title?: string;
+    source_id?: string;
+    direct_link?: string;
+    deadline_date?: string;
+    deadline_time?: string;
+    deadline_location?: string;
+  };
+}
+
+const { record } = Astro.props;
+const show = hasPublicRecord(record);
+const deadline = [record?.deadline_date ? formatDate(record.deadline_date) : "", record?.deadline_time, record?.deadline_location]
+  .filter(Boolean)
+  .join(" · ");
+---
+
+{show && record ? (
+  <aside class="sources" aria-label="Public record">
+    <h2>Public Record</h2>
+    {(record.source_title || record.source_id) && (
+      <p>
+        <strong>Source Document.</strong>
+        {record.source_title ? ` ${record.source_title}` : ""}
+        {record.source_id ? ` (${record.source_id})` : ""}
+      </p>
+    )}
+    {record.direct_link ? (
+      <p>
+        <strong>Direct Link.</strong>{" "}
+        <a href={record.direct_link} rel="noopener noreferrer">{record.direct_link}</a>
+      </p>
+    ) : null}
+    {deadline ? (
+      <p>
+        <strong>Action / Comment Deadline.</strong> {deadline}
+      </p>
+    ) : null}
+  </aside>
+) : null}

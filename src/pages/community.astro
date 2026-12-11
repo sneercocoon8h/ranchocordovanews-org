@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import { render } from "astro:content";
+import CardMedia from "../components/CardMedia.astro";
+import { site } from "../../site.config.mjs";
+import { labelInfo, placeLabels, publishedCommunity, publishedStories, storiesForDesks } from "../lib/content.js";
+
+const posts = await publishedCommunity();
+const stories = storiesForDesks(await publishedStories(), ["community"]);
+const rendered = await Promise.all(
+  posts.map(async (post) => {
+    const { Content } = await render(post);
+    return { post, Content };
+  }),
+);
+const description = `Community submissions for ${site.city}. These items are not news reporting.`;
+---
+
+<Base title={`Community | ${site.name}`} description={description} path="/community/">
+  <article class="sheet measure prose">
+    <p class="kicker">Not news reporting</p>
+    <p class="board-banner">Community board</p>
+    <h1>Events, announcements, and letters</h1>
+    <p class="lead">This board is for community submissions. It is not a news desk. Items here are labeled Community submission, not Original reporting.</p>
+    {rendered.length ? (
+      rendered.map(({ post, Content }) => (
+        <section>
+          <p class="labels"><span class="label label-community">Community submission</span></p>
+          <h2>{post.data.title}</h2>
+          <p class="slot-meta">{post.data.submitter}{placeLabels(post.data.neighborhoods).length ? ` · ${placeLabels(post.data.neighborhoods).join(", ")}` : ""}</p>
+          <div class="story-body"><Content /></div>
+        </section>
+      ))
+    ) : (
+      <p>No community submissions are published yet.</p>
+    )}
+    {stories.length ? (
+      <div class="beat-grid">
+        {stories.map((story) => (
+          <article class="slot-card">
+            <CardMedia src={story.data.image} alt={story.data.image_alt} credit={story.data.image_credit} />
+            <p class="labels"><span class:list={["label", labelInfo(story.data.label).className]}>{labelInfo(story.data.label).name}</span></p>
+            <h2><a href={`/stories/${story.id}/`}>{story.data.title}</a></h2>
+            {story.data.dek ? <p>{story.data.dek}</p> : null}
+          </article>
+        ))}
+      </div>
+    ) : null}
+    <p>To offer an item, write <a href={`mailto:${site.email}?subject=Community%20submission`}>{site.email}</a> and say it is a community submission. Opinion essays that argue a view belong on the <a href="/opinion/">opinion</a> desk, still labeled as opinion. Both sit under <a href="/opinion-community/">Opinion &amp; Community</a>.</p>
+  </article>
+</Base>
