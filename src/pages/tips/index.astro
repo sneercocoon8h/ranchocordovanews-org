@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/site';
+const title = `News Tips & Contact | ${site.name}`;
+const description = `Send a news tip about ${site.city} city hall, the city council, public spending, or community news. Email ${site.email}.`;
+---
+
+<Base title={title} description={description} path="/tips/" current="tips" bodyClass="page-tips">
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Contact</p>
+      <h1>Tips and contact</h1>
+      <p class="lead">If you know something residents of {site.city} should know, send it. A tip can be a document, a vote, a contract, or a short note about what happened.</p>
+      <h2>How to send a tip</h2>
+      <p>Email the newsroom at <a href={"mailto:" + site.email + "?subject=News%20tip"}>{site.email}</a>. A useful subject line is “News tip.” Say what happened, when, and where. Attach public records if you have them. A few sentences are enough to start. {site.founderName}, the founder and editor, can also be reached at <a href={"mailto:" + site.founderEmail}>{site.founderEmail}</a>.</p>
+      <h2>What helps</h2>
+      <ul>
+        <li>City hall and {site.city} City Council agendas, votes, and decisions</li>
+        <li>Budgets, contracts, and other public spending</li>
+        <li>Development projects, and how public money is involved</li>
+        <li>Community news that has not been reported</li>
+        <li>The document itself, or a link to it, when one exists</li>
+      </ul>
+      <h2 id="sources">Protecting sources</h2>
+      <p>We prefer to name our sources. Readers deserve to know who is speaking.</p>
+      <p>If telling the truth would put you at real risk of harm, retaliation, or the loss of your job, say that in the first line of your email. Anonymity is granted only in those cases, and only when the information matters to the public. The editor has to know who you are before we rely on you. We do not publish the identity of a confidential source.</p>
+      <p>Email is not a private channel. The companies that carry it can read it. Do not write from a city account or a workplace device if that would expose you. If you need to keep your name out of the first message, say so, and leave identifying details out until we agree how to continue.</p>
+      <p>The full rule is in our <a href="/standards/#sources">standards on sources</a>.</p>
+      <h2>Launch notes</h2>
+      <p>Want an email when coverage begins? Write to <a href={"mailto:" + site.founderEmail + "?subject=Newsletter%20interest&body=Please%20let%20me%20know%20when%20" + encodeURIComponent(site.name) + "%20launches.%0A%0A"}>{site.founderEmail}</a> with the subject “Newsletter interest.” We will use that address to send a launch note. There is no tracking and no third-party list.</p>
+      <h2>The editor</h2>
+      <address>
+        {site.founderName}<br>
+        Founder and editor<br>
+        <a href={"mailto:" + site.founderEmail}>{site.founderEmail}</a>
+      </address>
+      <p>To ask for a correction, use the subject “Correction.” The <a href="/standards/#corrections">corrections policy</a> says what happens next.</p>
+    </article>
+  </main>
+</Base>

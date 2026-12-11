@@ -1,0 +1,261 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeLive from '../components/HomeLive.astro';
+import { getAllAuthors, getPublishedPosts, getPublishedStories } from '../lib/content';
+import { site } from '../lib/site';
+
+const stories = await getPublishedStories();
+const authors = await getAllAuthors();
+const posts = await getPublishedPosts();
+const title = `${site.name} | City Council & Local News`;
+const description = stories.length === 0
+  ? `${site.city} news is launching soon. Placeholder desks for the city council, public safety, schools, growth and housing, and business. No stories have been published.`
+  : `${site.name} covers ${site.city} city hall, public safety, schools, growth and housing, and business from the public record.`;
+---
+<Base title={title} description={description} path="/" current="home" bodyClass="page-home" home>
+{stories.length === 0 && posts.length === 0 ? (
+<main id="main" tabindex="-1">
+    <article class="sheet front">
+      <header class="front-intro">
+        <p class="kicker">Launching soon</p>
+        <h1>The paper is laid out. The stories are not.</h1>
+        <p>{site.name} is an independent, nonpartisan watchdog for {site.city}, {site.region}. We will cover the city council, public safety, schools, growth and housing, business, and transportation from the public record. Every item below is a placeholder. None of it is a reported story.</p>
+      </header>
+      <form class="newsletter" aria-labelledby="newsletter-home">
+        <h2 id="newsletter-home">Newsletter launching soon</h2>
+        <p>No list is open. This form does not send mail or store an address.</p>
+        <label for="newsletter-home-email">Email</label>
+        <input id="newsletter-home-email" name="email" type="email" autocomplete="email" disabled>
+        <button type="submit" disabled>Newsletter launching soon</button>
+      </form>
+      <div class="lead-grid">
+        <article class="lead-slot">
+          <p class="labels"><span class="label label-original">Original reporting</span><span class="label label-soon">Coming soon</span></p>
+          <h2>This space is for a reported story.</h2>
+          <p class="byline">By <a href="/authors/">Author — coming soon</a></p>
+          <p>When coverage starts, the lead will be something residents can check: a council vote, a budget line, a contract, or another public document. It will name the record it came from. See the <a href="/story-template/">story template</a> for how a piece will be built.</p>
+          <p class="slot-meta">Placeholder · Not a published story</p>
+          <a class="more" href="/city-council/">What the council desk will cover</a>
+        </article>
+        <div class="rail">
+
+          <article class="slot">
+            <p class="labels"><span class="label label-original">Original reporting</span><span class="label label-soon">Coming soon</span></p>
+            <h3><a href="/public-safety/">Public Safety</a></h3>
+            <p>Department budgets, agreements, and reports the city has already made public.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot">
+            <p class="labels"><span class="label label-release">Press release</span><span class="label label-soon">Coming soon</span></p>
+            <h3><a href="/growth-housing/">Growth &amp; Housing</a></h3>
+            <p>A press-release slot. Nothing has been submitted.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot">
+            <p class="labels"><span class="label label-community">Community submission</span><span class="label label-soon">Coming soon</span></p>
+            <h3><a href="/community/">Community board</a></h3>
+            <p>Events, announcements, and letters. Not news reporting.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3><a href="/transportation/">Transportation</a></h3>
+            <p>Roads, transit, and other public travel records.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+        </div>
+      </div>
+      <aside class="sponsor-slot" aria-label="Sponsor">
+        <p class="labels"><span class="label label-sponsor">Sponsor</span><span class="label label-soon">Coming soon</span></p>
+        <h2>Local sponsor spot</h2>
+        <p>Paid placements will sit here, labeled Sponsor, and kept apart from reporting. No sponsor is signed. <a href="/advertise/">How sponsorship will work</a>.</p>
+      </aside>
+      <section class="desk" aria-labelledby="latest">
+        <div class="desk-head">
+          <h2 id="latest">Latest</h2>
+        </div>
+        <ul class="latest">
+          <li>
+            <a href="/city-council/">
+              <p class="labels"><span class="label label-original">Original reporting</span></p>
+              <span>
+                <span class="latest-title">City Council</span>
+                <span class="latest-dek">Agendas, votes, and the public record.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/public-safety/">
+              <p class="labels"><span class="label label-soon">Coming soon</span></p>
+              <span>
+                <span class="latest-title">Public Safety</span>
+                <span class="latest-dek">Reports and contracts the city has made public.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/schools/">
+              <p class="labels"><span class="label label-soon">Coming soon</span></p>
+              <span>
+                <span class="latest-title">Schools</span>
+                <span class="latest-dek">Board agendas and budgets, once they are on the record.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/growth-housing/">
+              <p class="labels"><span class="label label-release">Press release</span></p>
+              <span>
+                <span class="latest-title">Growth &amp; Housing</span>
+                <span class="latest-dek">Projects and housing from zoning records and staff reports.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/business/">
+              <p class="labels"><span class="label label-soon">Coming soon</span></p>
+              <span>
+                <span class="latest-title">Business</span>
+                <span class="latest-dek">Licenses, filings, and openings. None are listed yet.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/transportation/">
+              <p class="labels"><span class="label label-soon">Coming soon</span></p>
+              <span>
+                <span class="latest-title">Transportation</span>
+                <span class="latest-dek">Projects and contracts from public documents.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/records/">
+              <p class="labels"><span class="label label-soon">Coming soon</span></p>
+              <span>
+                <span class="latest-title">Records</span>
+                <span class="latest-dek">Agenda, permit, and contract trackers.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/opinion/">
+              <p class="labels"><span class="label label-soon">Coming soon</span></p>
+              <span>
+                <span class="latest-title">Opinion</span>
+                <span class="latest-dek">Labeled opinion, kept apart from news.</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="desk" aria-labelledby="citycouncil">
+        <div class="desk-head">
+          <h2 id="citycouncil">City Council</h2>
+          <a href="/city-council/">Desk</a>
+        </div>
+        <div class="beat-grid">
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Agendas and votes</h3>
+            <p>What the council scheduled, how it voted, and what the minutes say.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Budgets</h3>
+            <p>Where the city’s money is assigned, in the budget documents themselves.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Contracts and spending</h3>
+            <p>Public agreements and payments, explained in plain language.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+        </div>
+      </section>
+      <section class="desk" aria-labelledby="growth">
+        <div class="desk-head">
+          <h2 id="growth">Growth &amp; Housing</h2>
+          <a href="/growth-housing/">Desk</a>
+        </div>
+        <div class="beat-grid">
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Projects</h3>
+            <p>What is proposed, and which public document describes it.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Housing</h3>
+            <p>Housing proposals as they appear in planning records. None are filed here yet.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>The public cost</h3>
+            <p>Infrastructure and other spending attached to growth.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+        </div>
+      </section>
+      <section class="desk" aria-labelledby="business">
+        <div class="desk-head">
+          <h2 id="business">Business &amp; Openings</h2>
+          <a href="/business/">Desk</a>
+        </div>
+        <div class="beat-grid">
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Filings</h3>
+            <p>Licenses and other public business filings.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Openings</h3>
+            <p>A slot for a new opening. Nothing has been confirmed.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>The record</h3>
+            <p>The document, linked when we have it.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+        </div>
+      </section>
+      <section class="desk" aria-labelledby="transport">
+        <div class="desk-head">
+          <h2 id="transport">Transportation</h2>
+          <a href="/transportation/">Desk</a>
+        </div>
+        <div class="beat-grid">
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Projects</h3>
+            <p>A transportation project slot. No project is named here yet.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Transit</h3>
+            <p>Service and agency records, when coverage starts.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Contracts</h3>
+            <p>Public agreements for streets and transit.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+        </div>
+      </section>
+    </article>
+  </main>
+) : (
+<HomeLive stories={stories} authors={authors} posts={posts} />
+)}
+</Base>

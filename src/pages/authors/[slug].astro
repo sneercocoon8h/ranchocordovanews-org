@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryCards from '../../components/StoryCards.astro';
+import { getAllAuthors, getPublishedAuthors, getPublishedStories, storiesForAuthor } from '../../lib/content';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const authors = await getPublishedAuthors();
+  const stories = await getPublishedStories();
+  const everyone = await getAllAuthors();
+  return authors.map((author) => ({
+    params: { slug: author.id },
+    props: {
+      author,
+      stories: storiesForAuthor(stories, author.id),
+      authors: everyone,
+    },
+  }));
+}
+
+const { author, stories, authors } = Astro.props;
+const title = `${author.data.name} | ${site.name}`;
+const description = author.data.bio;
+---
+<Base title={title} description={description} path={`/authors/${author.id}/`} current="authors" bodyClass="page-about">
+  <main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Author</p>
+      <h1>{author.data.name}</h1>
+      <p class="lead">{author.data.role}</p>
+      <p>{author.data.bio}</p>
+      {author.data.email && <p><a href={`mailto:${author.data.email}`}>{author.data.email}</a></p>}
+      {stories.length > 0 ? (
+        <StoryCards stories={stories} authors={authors} />
+      ) : (
+        <p>No stories are published under this name yet.</p>
+      )}
+      <p class="fine">The staff list lives on the <a href="/masthead/">masthead</a>.</p>
+    </article>
+  </main>
+</Base>

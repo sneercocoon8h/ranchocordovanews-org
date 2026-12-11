@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryCards from '../../components/StoryCards.astro';
+import { getAllAuthors, getPublishedStories } from '../../lib/content';
+import { site } from '../../lib/site';
+
+const stories = (await getPublishedStories()).filter((story) => story.data.desk === 'records');
+const authors = await getAllAuthors();
+const title = `Records | ${site.name}`;
+const description = `Coming soon: document trackers for ${site.city} council agendas, permits, filings, and contracts.`;
+---
+<Base title={title} description={description} path="/records/" current="records" bodyClass="page-desk">
+{stories.length === 0 ? (
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Coming soon</p>
+      <h1>Records</h1>
+      <p class="lead">Trackers for the documents this newsroom will rely on. None of the trackers are open, and no document is linked yet.</p>
+      <section id="agendas">
+        <h2>Council agendas</h2>
+        <p>A list of {site.city} City Council agendas will go here. Coming soon.</p>
+      </section>
+      <section id="reports">
+        <h2>Staff reports</h2>
+        <p>Staff reports that accompany those agendas will go here. Coming soon.</p>
+      </section>
+      <section id="permits">
+        <h2>Permits</h2>
+        <p>A permit tracker will go here. Coming soon.</p>
+      </section>
+      <section id="filings">
+        <h2>Filings</h2>
+        <p>Other public filings will go here. Coming soon.</p>
+      </section>
+      <section id="contracts">
+        <h2>Contracts</h2>
+        <p>A contract tracker will go here. Coming soon.</p>
+      </section>
+    </article>
+  </main>
+) : (
+<main id="main" tabindex="-1">
+  <article class="sheet measure prose">
+    <p class="kicker">Records</p>
+    <h1>Records</h1>
+    <p class="lead">Trackers for the documents this newsroom will rely on.</p>
+    <StoryCards stories={stories} authors={authors} />
+    <section id="agendas">
+        <h2>Council agendas</h2>
+        <p>A list of {site.city} City Council agendas will go here. Coming soon.</p>
+      </section>
+      <section id="reports">
+        <h2>Staff reports</h2>
+        <p>Staff reports that accompany those agendas will go here. Coming soon.</p>
+      </section>
+      <section id="permits">
+        <h2>Permits</h2>
+        <p>A permit tracker will go here. Coming soon.</p>
+      </section>
+      <section id="filings">
+        <h2>Filings</h2>
+        <p>Other public filings will go here. Coming soon.</p>
+      </section>
+      <section id="contracts">
+        <h2>Contracts</h2>
+        <p>A contract tracker will go here. Coming soon.</p>
+      </section>
+  </article>
+</main>
+)}
+</Base>

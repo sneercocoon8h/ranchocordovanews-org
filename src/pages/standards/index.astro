@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/site';
+const title = `Editorial Standards & Ethics | ${site.name}`;
+const description = `Editorial standards for ${site.name}: how we verify facts, protect sources, correct errors, label stories, and disclose conflicts.`;
+---
+
+<Base title={title} description={description} path="/standards/" current="standards" bodyClass="page-standards">
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Standards</p>
+      <h1>Editorial standards and ethics</h1>
+      <p class="updated"><time datetime="2026-12">Last updated: December 2026</time></p>
+      <p>These are the rules for {site.name}. They are how we check facts, treat people fairly, correct mistakes, and keep the newsroom independent of anyone we cover.</p>
+      <nav class="toc" aria-label="On this page">
+        <p class="toc-label">On this page</p>
+        <ol>
+          <li><a href="#commitment">Our Commitment</a></li>
+          <li><a href="#accuracy">Accuracy &amp; Verification</a></li>
+          <li><a href="#sources">Sources</a></li>
+          <li><a href="#fairness">Fairness &amp; Right of Reply</a></li>
+          <li><a href="#corrections">Corrections Policy</a></li>
+          <li><a href="#independence">Independence &amp; Funding</a></li>
+          <li><a href="#conflicts">Conflicts of Interest &amp; Disclosure</a></li>
+          <li><a href="#ai">AI Use</a></li>
+          <li><a href="#neutrality">Political Neutrality</a></li>
+          <li><a href="#labels">Story labels</a></li>
+          <li><a href="#editor">Contact the Editor</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="commitment">Our Commitment</h2>
+      <p>{site.name} will be accurate, fair, independent, and accountable.</p>
+      <p>We report what the record supports. We treat the people in a story fairly. We do not let an advertiser, a donor, an official, or a political side steer the work. When we are wrong, we say so in public, where readers can see it.</p>
+
+      <h2 id="accuracy">Accuracy &amp; Verification</h2>
+      <p>We confirm facts before we publish them. Fact-checking is part of the reporting, not a step we save for later.</p>
+      <p>For {site.city}, the first place we look is the primary record: city agendas, minutes, ordinances, staff reports, budgets, financial statements, contracts, and other public documents. We link those documents when we can, so a reader can open the same source we used.</p>
+      <p>Names, titles, numbers, dates, and quotes are checked against the original. We do not invent quotes, and we do not attribute our own conclusions to an unnamed official.</p>
+      <p>News, analysis, and opinion are different kinds of writing, and we keep them distinct. A news story reports what happened and what the documents show. Analysis, if we publish it, explains what those facts add up to and is labeled analysis. Opinion, if we publish it, argues a view and is labeled opinion. A reader should not have to guess which one they are reading.</p>
+
+      <h2 id="sources">Sources</h2>
+      <p>We prefer named sources. A reader should be able to see who is speaking and judge why that person would know.</p>
+      <p>We grant anonymity only when two things are true: the source faces a real risk of harm, retaliation, or serious personal or professional damage, and the information is important to the public. The editor must know the source’s identity before we publish. We do not rely on an anonymous claim we cannot check.</p>
+      <p>We protect our sources. We do not reveal the identity of a confidential source, and we do not describe a person so precisely that the protection is meaningless. When we grant anonymity, we say so, and we say in general terms why.</p>
+      <p>How to reach us, including a note on sensitive tips, is on the <a href="/tips/">tips and contact</a> page.</p>
+
+      <h2 id="fairness">Fairness &amp; Right of Reply</h2>
+      <p>A person or institution at the center of a critical story gets a reasonable chance to respond before we publish. We describe the substance of what we intend to report, we ask for a response, and we allow a fair interval, scaled to how quickly the news has to run.</p>
+      <p>We do not hold a documented fact forever because someone has not written back. If they respond, we reflect that response fairly, including when it changes the story. If they decline to comment, or do not respond, we say so in the story.</p>
+      <p>A critical story still has to include the context a reader needs, including facts that cut the other way.</p>
+
+      <h2 id="corrections">Corrections Policy</h2>
+      <p>We correct errors promptly and in the open. A correction is a dated note at the bottom of the story. It states what was wrong and what is right.</p>
+      <p>We do not silently edit facts. A wording fix that does not change the meaning may be made without a note. Anything a reader could have relied on — a name, a number, a date, a title, a quote, or the description of an event — is corrected in public.</p>
+      <p>Adding new information is not the same thing as fixing an error. An update can be added and labeled with when it was added. An error gets a correction. It does not get a quiet rewrite.</p>
+      <p>To request a correction, email <a href={"mailto:" + site.founderEmail + "?subject=Correction"}>{site.founderEmail}</a> with the subject “Correction.” Name the story, the statement you believe is wrong, and the document or other source that supports the correction. The editor reads every request.</p>
+
+      <h2 id="independence">Independence &amp; Funding</h2>
+      <p>No outside party, advertiser, or donor gets editorial control. Money does not buy a story, a headline, a delay, or an omission. We do not accept gifts, favors, or special access in exchange for coverage.</p>
+      <p>When the newsroom has major funders, we will list them on this page. A funder does not assign, edit, or kill a story. Coverage decisions stay with the editor.</p>
+      <p>There are no advertisers and no donors to list yet. This section will be updated when that changes.</p>
+
+      <h2 id="conflicts">Conflicts of Interest &amp; Disclosure</h2>
+      <p>Staff disclose financial interests, relationships, and affiliations that a reasonable reader would consider relevant to a story. That includes a financial stake in a company, property, or public decision the story covers, and a close personal or professional tie to a person or organization in the story.</p>
+      <p>When a conflict exists, we disclose it in the story itself, or the journalist steps back and someone else does the reporting. A relevant interest belongs in the story, not only on this page.</p>
+      <h3 id="disclosures">Disclosures</h3>
+      <p class="disclosure-note">Current disclosures will be listed here and in relevant stories.</p>
+
+      <h2 id="ai">AI Use</h2>
+      <p>AI tools may help with research, transcription, and organizing documents. They do not decide what is true, and they are not a source.</p>
+      <p>A person verifies every fact. A person writes and edits every story we publish. We do not publish unedited machine-written articles, and we do not present a machine summary as reporting.</p>
+
+      <h2 id="neutrality">Political Neutrality</h2>
+      <p>We do not endorse candidates or political parties. We cover the {site.city} City Council and local public business without taking a side in an election.</p>
+      <p>Staff do not do political work for campaigns we cover. That includes volunteering, consulting, paid work, and public advocacy for a candidate or measure we are reporting on.</p>
+      <p>Asking hard questions of city hall is the job. Endorsing the people who run it is not.</p>
+
+      <h2 id="labels">Story labels</h2>
+      <p>Every item carries a label so a reader can tell what it is. The words are the label. Color alone is not.</p>
+      <ul>
+        <li><strong>Original reporting.</strong> A staff story built from the public record and other reporting. A person checks the facts. A person writes it.</li>
+        <li><strong>Press release.</strong> Material an agency, business, or group sent to the newsroom. It is not original reporting. It is published only with a clear {site.city} angle, and it stays labeled Press release. See <a href="/press-releases/">how to submit</a>.</li>
+        <li><strong>Community submission.</strong> A letter, announcement, or event notice from a resident or local group. It is not news reporting. Those items live on the <a href="/community/">community board</a>.</li>
+        <li><strong>Sponsor.</strong> A paid placement. It is labeled Sponsor and kept apart from stories. A sponsor does not assign, edit, or kill a story. See <a href="/advertise/">Advertise</a>.</li>
+      </ul>
+      <p>Empty slots are also marked Coming soon. A coming-soon slot is not a story.</p>
+      <h2 id="editor">Contact the Editor</h2>
+      <p>Questions about these standards, a correction, or a conflict go to the editor.</p>
+      <address>
+        {site.founderName}<br>
+        Founder &amp; Editor<br>
+        <a href={"mailto:" + site.founderEmail}>{site.founderEmail}</a>
+      </address>
+    </article>
+  </main>
+</Base>

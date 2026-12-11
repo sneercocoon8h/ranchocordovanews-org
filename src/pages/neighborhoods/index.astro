@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getAllAuthors, getPublishedStories } from '../../lib/content';
+import { authorInfo, formatDate, labelClass, labelText, slugify } from '../../lib/format';
+import { site } from '../../lib/site';
+
+const stories = await getPublishedStories();
+const authors = await getAllAuthors();
+const names = [...new Set(stories.flatMap((story) => story.data.neighborhoods))].sort((a, b) => a.localeCompare(b));
+const title = `Neighborhoods | ${site.name}`;
+const description = stories.length === 0
+  ? `Coming soon: place tags for ${site.city} coverage. Neighborhood names are not published yet.`
+  : `Coverage from ${site.name} by place in ${site.city}.`;
+---
+<Base title={title} description={description} path="/neighborhoods/" current="neighborhoods" bodyClass="page-desk">
+{stories.length === 0 ? (
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Coming soon</p>
+      <h1>Neighborhoods</h1>
+      <p class="lead">Tags will sort coverage by place inside {site.city}. No neighborhood list is published yet. These chips are placeholders, and the filter only shows and hides them.</p>
+      <div data-filter-root>
+        <div class="chips" role="group" aria-label="Filter placeholder areas">
+          <button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="neighborhood" aria-pressed="false">Neighborhood — coming soon</button><button type="button" data-filter="area" aria-pressed="false">Area — coming soon</button><button type="button" data-filter="district" aria-pressed="false">District — coming soon</button>
+        </div>
+        <div class="beat-grid">
+        <article class="slot-card" data-tag="neighborhood">
+          <p class="labels"><span class="label label-soon">Coming soon</span></p>
+          <h2>Neighborhood — coming soon</h2>
+          <p>A card for one neighborhood. The name is not assigned yet.</p>
+          <p class="tag">Neighborhood — coming soon</p>
+        </article>
+        <article class="slot-card" data-tag="area">
+          <p class="labels"><span class="label label-soon">Coming soon</span></p>
+          <h2>Area — coming soon</h2>
+          <p>A card for one area. The name is not assigned yet.</p>
+          <p class="tag">Area — coming soon</p>
+        </article>
+        <article class="slot-card" data-tag="district">
+          <p class="labels"><span class="label label-soon">Coming soon</span></p>
+          <h2>District — coming soon</h2>
+          <p>A card for one district. The name is not assigned yet.</p>
+          <p class="tag">District — coming soon</p>
+        </article>
+        </div>
+      </div>
+    </article>
+  </main>
+) : (
+<main id="main" tabindex="-1">
+  <article class="sheet measure prose">
+    <p class="kicker">Neighborhoods</p>
+    <h1>Neighborhoods</h1>
+    <p class="lead">Tags sort coverage by place inside {site.city}. Choose a place to show only those stories. Stories with no place stay under All.</p>
+    <div data-filter-root>
+      <div class="chips" role="group" aria-label="Filter by neighborhood">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {names.map((name) => (
+          <button type="button" data-filter={slugify(name)} aria-pressed="false">{name}</button>
+        ))}
+      </div>
+      <div class="beat-grid">
+        {stories.map((story) => {
+          const author = authorInfo(story.data.author, authors);
+          const tags = story.data.neighborhoods.map((name) => slugify(name)).join(' ');
+          return (
+            <article class="slot-card" data-tag={tags}>
+              <p class="labels"><span class={labelClass(story.data.label)}>{labelText(story.data.label)}</span></p>
+              <h2><a href={`/stories/${story.id}/`}>{story.data.title}</a></h2>
+              <p>{story.data.dek}</p>
+              <p class="byline">By <a href={author.href}>{author.name}</a></p>
+              <p class="slot-meta">{formatDate(story.data.date)}</p>
+              {story.data.neighborhoods.length > 0 && <p class="tag">{story.data.neighborhoods.join(' · ')}</p>}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </article>
+</main>
+)}
+</Base>

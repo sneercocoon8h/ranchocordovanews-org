@@ -1,0 +1,194 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: settings
+    label: Site settings
+    type: file
+    path: site.config.json
+    format: json
+    description: Name, city, newsroom email, and canonical origin. A sister site is a change to this file.
+    fields:
+      - name: name
+        label: Site name
+        type: string
+        required: true
+      - name: nameplate
+        label: Nameplate word
+        type: string
+        description: The large word in the header. This site uses News.
+      - name: city
+        label: City
+        type: string
+        required: true
+      - name: region
+        label: Region
+        type: string
+        required: true
+      - name: email
+        label: Newsroom email
+        type: string
+        required: true
+      - name: origin
+        label: Canonical origin
+        type: string
+        required: true
+        description: No trailing slash. Example https://ranchocordovanews.org
+      - name: locale
+        type: string
+      - name: language
+        type: string
+      - name: founderName
+        label: Founder name
+        type: string
+      - name: founderRole
+        label: Founder role
+        type: string
+      - name: founderEmail
+        label: Founder email
+        type: string
+      - name: year
+        type: number
+      - name: robots
+        label: Robots meta
+        type: string
+        description: noindex, nofollow until launch, then index, follow. Also remove the X-Robots-Tag line in public/_headers.
+      - name: tagline
+        type: string
+
+  - name: stories
+    label: Stories
+    type: collection
+    path: src/content/stories
+    description: Reported stories, press releases, and other labeled items. draft true is not built.
+    view:
+      fields: [title, desk, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: dek
+        label: Deck
+        type: text
+        required: true
+        description: The sentence under the headline.
+      - name: date
+        type: date
+        required: true
+      - name: author
+        type: reference
+        required: true
+        options:
+          collection: authors
+          value: "{name}"
+          label: "{fields.name}"
+          search: name,role
+        description: The author entry. Create the author first.
+      - name: desk
+        type: select
+        required: true
+        options:
+          values:
+            - { value: city-council, label: City Council }
+            - { value: public-safety, label: Public Safety }
+            - { value: schools, label: Schools }
+            - { value: growth-housing, label: "Growth & Housing" }
+            - { value: business, label: Business }
+            - { value: transportation, label: Transportation }
+            - { value: records, label: Records }
+            - { value: opinion, label: Opinion }
+      - name: neighborhoods
+        type: string
+        list: true
+        description: Place names in the city. Leave this empty until a real place name is ready to publish.
+      - name: label
+        type: select
+        required: true
+        options:
+          values:
+            - { value: original-reporting, label: Original reporting }
+            - { value: press-release, label: Press release }
+            - { value: community-submission, label: Community submission }
+            - { value: sponsor, label: Sponsor }
+      - name: source_documents
+        label: Source documents
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+      - name: image
+        type: image
+        description: Optional. Uploads go to public/uploads and are served from /uploads.
+      - name: draft
+        type: boolean
+        default: true
+        description: Leave this on until the story is ready. The site build skips drafts.
+      - name: body
+        label: Story
+        type: rich-text
+
+  - name: authors
+    label: Authors
+    type: collection
+    path: src/content/authors
+    description: People who can be credited on a story. draft true is not listed on the site.
+    view:
+      fields: [name, role, draft]
+    fields:
+      - name: name
+        type: string
+        required: true
+      - name: role
+        type: string
+        required: true
+      - name: bio
+        type: text
+        required: true
+      - name: email
+        type: string
+      - name: draft
+        type: boolean
+        default: true
+        description: Leave this on until the person should appear on the site.
+
+  - name: community
+    label: Community board
+    type: collection
+    path: src/content/community
+    description: Events, announcements, and letters. Not news reporting. draft true is not built.
+    view:
+      fields: [title, kind, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+        required: true
+      - name: kind
+        type: select
+        required: true
+        options:
+          values:
+            - { value: event, label: Event }
+            - { value: announcement, label: Announcement }
+            - { value: letter, label: Letter }
+      - name: draft
+        type: boolean
+        default: true
+        description: Leave this on until the post should appear on the community board.
+      - name: body
+        label: Post
+        type: rich-text

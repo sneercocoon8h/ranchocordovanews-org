@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryCards from '../../components/StoryCards.astro';
+import { getAllAuthors, getPublishedStories } from '../../lib/content';
+import { site } from '../../lib/site';
+
+const stories = (await getPublishedStories()).filter((story) => story.data.desk === 'transportation');
+const authors = await getAllAuthors();
+const title = `Transportation | ${site.name}`;
+const description = `Coming soon: transportation coverage for ${site.city} from public project and contract records.`;
+---
+<Base title={title} description={description} path="/transportation/" current="transportation" bodyClass="page-desk">
+{stories.length === 0 ? (
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Coming soon</p>
+      <h1>Transportation</h1>
+      <p class="lead">Roads, transit, and other ways of getting around {site.city} will be covered from public documents. No project is named here yet.</p>
+      <div class="beat-grid deck">
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Projects</h3>
+            <p>A project slot. No project is named yet.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Transit</h3>
+            <p>Service and agency records, when coverage starts.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Contracts</h3>
+            <p>Public agreements for streets and transit.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+      </div>
+      <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a> to <a href={"mailto:" + site.email}>{site.email}</a>.</p>
+    </article>
+  </main>
+) : (
+<main id="main" tabindex="-1">
+  <article class="sheet measure prose">
+    <h1>Transportation</h1>
+    <p class="lead">Roads, transit, and other ways of getting around {site.city} will be covered from public documents.</p>
+    <StoryCards stories={stories} authors={authors} />
+    <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a> to <a href={"mailto:" + site.email}>{site.email}</a>.</p>
+  </article>
+</main>
+)}
+</Base>

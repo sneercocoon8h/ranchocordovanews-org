@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryCards from '../../components/StoryCards.astro';
+import { getAllAuthors, getPublishedStories } from '../../lib/content';
+import { site } from '../../lib/site';
+
+const stories = (await getPublishedStories()).filter((story) => story.data.desk === 'growth-housing');
+const authors = await getAllAuthors();
+const title = `Growth & Housing | ${site.name}`;
+const description = `Coming soon: ${site.city} growth and housing coverage from zoning records, staff reports, and contracts.`;
+---
+<Base title={title} description={description} path="/growth-housing/" current="growth-housing" bodyClass="page-desk">
+{stories.length === 0 ? (
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Coming soon</p>
+      <h1>Growth &amp; Housing</h1>
+      <p class="lead">Land use, housing, and the public cost of growth in {site.city} will be covered from zoning records, staff reports, and contracts. These slots are empty on purpose.</p>
+      <div class="beat-grid deck">
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Projects</h3>
+            <p>What is proposed, and which public document describes it.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Housing</h3>
+            <p>Housing proposals as they appear in planning records. None are filed here yet.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>The public cost</h3>
+            <p>Infrastructure and other spending attached to growth.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+      </div>
+      <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a> to <a href={"mailto:" + site.email}>{site.email}</a>.</p>
+    </article>
+  </main>
+) : (
+<main id="main" tabindex="-1">
+  <article class="sheet measure prose">
+    <h1>Growth &amp; Housing</h1>
+    <p class="lead">Land use, housing, and the public cost of growth in {site.city} will be covered from zoning records, staff reports, and contracts.</p>
+    <StoryCards stories={stories} authors={authors} />
+    <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a> to <a href={"mailto:" + site.email}>{site.email}</a>.</p>
+  </article>
+</main>
+)}
+</Base>

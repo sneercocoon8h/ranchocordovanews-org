@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/site';
+import { templateArticle } from '../../lib/jsonld';
+const title = `Story template | ${site.name}`;
+const description = `A template for a future story. Not a published article. No facts are reported here.`;
+---
+
+<Base title={title} description={description} path="/story-template/" current="story-template" bodyClass="page-story" extraGraph={[templateArticle()]}>
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="template-banner">Template only. This is not a story. Nothing below happened.</p>
+      <p class="labels"><span class="label label-original">Original reporting</span><span class="label label-soon">Coming soon</span></p>
+      <h1>Story headline — coming soon</h1>
+      <p class="byline">By <a href="/authors/">Author — coming soon</a></p>
+      <p class="lead">The deck will summarize the reported fact in a sentence or two, and it will point at the record. This sentence is a placeholder.</p>
+      <p>The body is where the newsroom will write what the documents show, what is still unknown, and who was asked to respond. No names, numbers, or quotes belong here until a real story is reported.</p>
+      <p>Labels sit at the top. Original reporting, Press release, and Community submission are explained on the <a href="/standards/#labels">standards page</a>.</p>
+      <aside class="sources" aria-label="Source documents">
+        <h2>Source documents</h2>
+        <ul>
+          <li><a href="/records/#agendas">Council agenda — coming soon</a></li>
+          <li><a href="/records/#reports">Staff report — coming soon</a></li>
+          <li><a href="/records/#permits">Permit — coming soon</a></li>
+          <li><a href="/records/#filings">Filing — coming soon</a></li>
+        </ul>
+        <p class="slot-meta">Placeholder links · Not real documents</p>
+      </aside>
+      <p class="fine">Staff list: <a href="/masthead/">Masthead</a>. Author page template: <a href="/authors/">Authors</a>.</p>
+    </article>
+  </main>
+</Base>

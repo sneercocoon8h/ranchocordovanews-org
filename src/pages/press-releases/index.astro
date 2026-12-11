@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/site';
+const title = `Press releases | ${site.name}`;
+const description = `How to send a press release to ${site.name}. Every pitch needs a clear ${site.city} angle.`;
+---
+
+<Base title={title} description={description} path="/press-releases/" current="press-releases" bodyClass="page-about">
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Submissions</p>
+      <h1>Press releases</h1>
+      <p class="lead">Send a release only if it has a clear {site.city} angle: a local vote, a local address, a local public document, or a local effect a resident can check.</p>
+      <p>Email <a href={"mailto:" + site.email + "?subject=Press%20release"}>{site.email}</a>. Put the {site.city} connection in the first lines. Attach the underlying document if you have one.</p>
+      <p>A release we publish is labeled Press release. It is not original reporting. We may not publish it. A pitch with no {site.city} angle will not run.</p>
+      <p>The <a href="/story-template/">story template</a> shows where that label sits. The rule is also under <a href="/standards/#labels">story labels</a>.</p>
+    </article>
+  </main>
+</Base>

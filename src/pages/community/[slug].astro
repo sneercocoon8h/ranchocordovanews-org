@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPublishedPosts } from '../../lib/content';
+import { COMMUNITY_KINDS, formatDate } from '../../lib/format';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const title = `${post.data.title} | ${site.name}`;
+const description = `${COMMUNITY_KINDS[post.data.kind]}. Not news reporting.`;
+---
+<Base title={title} description={description} path={`/community/${post.id}/`} current="community" bodyClass="page-board">
+  <main id="main" tabindex="-1">
+    <article class="sheet measure prose board">
+      <p class="board-banner">Not news reporting</p>
+      <p class="labels"><span class="label label-community">Community submission</span></p>
+      <p class="kicker">{COMMUNITY_KINDS[post.data.kind]}</p>
+      <h1>{post.data.title}</h1>
+      <p class="slot-meta"><time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time></p>
+      <Content />
+      <p>To offer an item, write <a href={`mailto:${site.email}?subject=Community%20submission`}>{site.email}</a> and say it is a community submission. Opinion essays that argue a view belong on the <a href="/opinion/">opinion</a> desk, still labeled as opinion.</p>
+    </article>
+  </main>
+</Base>

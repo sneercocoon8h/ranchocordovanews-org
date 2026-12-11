@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryCards from '../../components/StoryCards.astro';
+import { getAllAuthors, getPublishedStories } from '../../lib/content';
+import { site } from '../../lib/site';
+
+const stories = (await getPublishedStories()).filter((story) => story.data.desk === 'city-council');
+const authors = await getAllAuthors();
+const title = `City Council | ${site.name}`;
+const description = `Coming soon: ${site.city} City Council agendas, votes, budgets, and contracts, reported from the public record.`;
+---
+<Base title={title} description={description} path="/city-council/" current="city-council" bodyClass="page-desk">
+{stories.length === 0 ? (
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Coming soon</p>
+      <h1>City Council</h1>
+      <p class="lead">This desk will follow agendas, votes, budgets, and contracts for the City of {site.city}. Stories will start from the public record and link the document when we can. Nothing on this page is a story yet.</p>
+      <div class="beat-grid deck">
+          <article class="slot-card">
+            <p class="slot-flag">Coming soon</p>
+            <h3>Agendas and votes</h3>
+            <p>What the council scheduled, how it voted, and what the minutes say.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="slot-flag">Coming soon</p>
+            <h3>Budgets</h3>
+            <p>Where the city’s money is assigned, in the budget documents themselves.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="slot-flag">Coming soon</p>
+            <h3>Contracts and spending</h3>
+            <p>Public agreements and payments, explained in plain language.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+      </div>
+      <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a>.</p>
+    </article>
+  </main>
+) : (
+<main id="main" tabindex="-1">
+  <article class="sheet measure prose">
+    <h1>City Council</h1>
+    <p class="lead">This desk will follow agendas, votes, budgets, and contracts for the City of {site.city}. Stories will start from the public record and link the document when we can.</p>
+    <StoryCards stories={stories} authors={authors} />
+    <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a>.</p>
+  </article>
+</main>
+)}
+</Base>

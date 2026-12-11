@@ -1,0 +1,25 @@
+---
+import type { Author, Story } from '../lib/content';
+import { authorInfo, formatDate, labelClass, labelText } from '../lib/format';
+
+interface Props {
+  stories: Story[];
+  authors: Author[];
+  deck?: boolean;
+}
+const { stories, authors, deck = true } = Astro.props;
+---
+<div class:list={['beat-grid', deck && 'deck']}>
+  {stories.map((story) => {
+    const author = authorInfo(story.data.author, authors);
+    return (
+      <article class="slot-card">
+        <p class="labels"><span class={labelClass(story.data.label)}>{labelText(story.data.label)}</span></p>
+        <h3><a href={`/stories/${story.id}/`}>{story.data.title}</a></h3>
+        <p>{story.data.dek}</p>
+        <p class="byline">By <a href={author.href}>{author.name}</a></p>
+        <p class="slot-meta">{formatDate(story.data.date)}</p>
+      </article>
+    );
+  })}
+</div>

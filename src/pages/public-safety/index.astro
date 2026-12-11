@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryCards from '../../components/StoryCards.astro';
+import { getAllAuthors, getPublishedStories } from '../../lib/content';
+import { site } from '../../lib/site';
+
+const stories = (await getPublishedStories()).filter((story) => story.data.desk === 'public-safety');
+const authors = await getAllAuthors();
+const title = `Public Safety | ${site.name}`;
+const description = `Coming soon: ${site.city} public safety coverage drawn from city reports, contracts, and other public records.`;
+---
+<Base title={title} description={description} path="/public-safety/" current="public-safety" bodyClass="page-desk">
+{stories.length === 0 ? (
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Coming soon</p>
+      <h1>Public Safety</h1>
+      <p class="lead">Police, fire, and emergency services will be covered as they appear in city reports, contracts, and other public records. This is not a scanner blotter, and no incident has been reported here yet.</p>
+      <div class="beat-grid deck">
+          <article class="slot-card">
+            <p class="slot-flag">Coming soon</p>
+            <h3>Reports and contracts</h3>
+            <p>Department budgets, agreements, and reports the city has already made public.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="slot-flag">Coming soon</p>
+            <h3>The public record</h3>
+            <p>What a document shows, separated from rumor.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="slot-flag">Coming soon</p>
+            <h3>Checked first</h3>
+            <p>Names, numbers, and claims confirmed before anything is published.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+      </div>
+      <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a>.</p>
+    </article>
+  </main>
+) : (
+<main id="main" tabindex="-1">
+  <article class="sheet measure prose">
+    <h1>Public Safety</h1>
+    <p class="lead">Police, fire, and emergency services will be covered as they appear in city reports, contracts, and other public records. This is not a scanner blotter.</p>
+    <StoryCards stories={stories} authors={authors} />
+    <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a>.</p>
+  </article>
+</main>
+)}
+</Base>

@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryCards from '../../components/StoryCards.astro';
+import { getAllAuthors, getPublishedStories } from '../../lib/content';
+import { site } from '../../lib/site';
+
+const stories = (await getPublishedStories()).filter((story) => story.data.desk === 'schools');
+const authors = await getAllAuthors();
+const title = `Schools | ${site.name}`;
+const description = `Coming soon: school decisions that affect ${site.city}, from board agendas, budgets, and facilities records.`;
+---
+<Base title={title} description={description} path="/schools/" current="schools" bodyClass="page-desk">
+{stories.length === 0 ? (
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Coming soon</p>
+      <h1>Schools</h1>
+      <p class="lead">{site.city} families are served by the Folsom Cordova Unified School District. This desk will cover board agendas, budgets, and facilities from those public documents. Coverage has not started.</p>
+      <div class="beat-grid deck">
+          <article class="slot-card">
+            <p class="slot-flag">Coming soon</p>
+            <h3>Board agendas</h3>
+            <p>Meetings and votes that affect {site.city} schools, once they are on the record.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="slot-flag">Coming soon</p>
+            <h3>Budgets</h3>
+            <p>How school money is assigned, from the budget itself.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="slot-flag">Coming soon</p>
+            <h3>Facilities</h3>
+            <p>Buildings, bonds, and other public decisions families can look up.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+      </div>
+      <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a>.</p>
+    </article>
+  </main>
+) : (
+<main id="main" tabindex="-1">
+  <article class="sheet measure prose">
+    <h1>Schools</h1>
+    <p class="lead">{site.city} families are served by the Folsom Cordova Unified School District. This desk will cover board agendas, budgets, and facilities from those public documents.</p>
+    <StoryCards stories={stories} authors={authors} />
+    <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a>.</p>
+  </article>
+</main>
+)}
+</Base>

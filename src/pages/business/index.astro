@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryCards from '../../components/StoryCards.astro';
+import { getAllAuthors, getPublishedStories } from '../../lib/content';
+import { site } from '../../lib/site';
+
+const stories = (await getPublishedStories()).filter((story) => story.data.desk === 'business');
+const authors = await getAllAuthors();
+const title = `Business & Openings | ${site.name}`;
+const description = `Coming soon: ${site.city} business coverage from licenses, filings, and other public records.`;
+---
+<Base title={title} description={description} path="/business/" current="business" bodyClass="page-desk">
+{stories.length === 0 ? (
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Coming soon</p>
+      <h1>Business &amp; openings</h1>
+      <p class="lead">Licenses, filings, and openings in {site.city} will be covered from public records. No business is named here yet.</p>
+      <div class="beat-grid deck">
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Filings</h3>
+            <p>Licenses and other public filings. Coming soon.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>Openings</h3>
+            <p>A slot for a confirmed opening. None is listed.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-soon">Coming soon</span></p>
+            <h3>The record</h3>
+            <p>The document, linked when we have it.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+      </div>
+      <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a> to <a href={"mailto:" + site.email}>{site.email}</a>.</p>
+    </article>
+  </main>
+) : (
+<main id="main" tabindex="-1">
+  <article class="sheet measure prose">
+    <h1>Business &amp; openings</h1>
+    <p class="lead">Licenses, filings, and openings in {site.city} will be covered from public records.</p>
+    <StoryCards stories={stories} authors={authors} />
+    <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a> to <a href={"mailto:" + site.email}>{site.email}</a>.</p>
+  </article>
+</main>
+)}
+</Base>

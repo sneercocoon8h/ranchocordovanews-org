@@ -1,0 +1,13 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+<form class="newsletter" aria-labelledby={id}>
+  <h2 id={id}>Newsletter launching soon</h2>
+  <p>No list is open. This form does not send mail or store an address.</p>
+  <label for={`${id}-email`}>Email</label>
+  <input id={`${id}-email`} name="email" type="email" autocomplete="email" disabled>
+  <button type="submit" disabled>Newsletter launching soon</button>
+</form>

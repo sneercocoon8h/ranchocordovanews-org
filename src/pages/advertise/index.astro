@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/site';
+const title = `Advertise | ${site.name}`;
+const description = `Local sponsor spots are coming soon. Sponsors will be labeled Sponsor and will not control coverage.`;
+---
+
+<Base title={title} description={description} path="/advertise/" current="advertise" bodyClass="page-about">
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Sponsors</p>
+      <h1>Advertise</h1>
+      <p class="lead">Local sponsor spots are not open yet. When they are, they will be labeled Sponsor and kept apart from stories.</p>
+      <h2>How a sponsor spot will be labeled</h2>
+      <p>A paid placement says Sponsor on it. It will not be labeled Original reporting, and it will not sit inside a story as if the newsroom wrote it. A sponsor does not assign, edit, or kill a story. That rule is also on the <a href="/standards/#labels">standards page</a>.</p>
+      <p class="template-banner">Sponsor spots — coming soon</p>
+      <p>To ask about a future spot, email <a href={"mailto:" + site.email + "?subject=Sponsorship"}>{site.email}</a>. The homepage has one empty sponsor slot so the label is visible before any sponsor exists.</p>
+    </article>
+  </main>
+</Base>

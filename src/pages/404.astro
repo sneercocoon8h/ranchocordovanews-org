@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+const title = `Page not found | ${site.name}`;
+const description = `This page is not on the ${site.name} site.`;
+---
+
+<Base title={title} description={description} path="/" bodyClass="page-missing" canonical={false}>
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Not found</p>
+      <h1>This page is not in the paper.</h1>
+      <p>The address may be mistyped, or the page does not exist.</p>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/city-council/">City Council</a></li>
+        <li><a href="/growth-housing/">Growth and housing</a></li>
+        <li><a href="/records/">Records</a></li>
+        <li><a href="/community/">Community board</a></li>
+        <li><a href="/neighborhoods/">Neighborhoods</a></li>
+        <li><a href="/tips/">Tips</a></li>
+        <li><a href="/masthead/">Masthead</a></li>
+        <li><a href="/standards/">Standards</a></li>
+      </ul>
+    </article>
+  </main>
+</Base>

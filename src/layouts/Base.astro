@@ -1,0 +1,188 @@
+---
+import Newsletter from '../components/Newsletter.astro';
+import { pageGraph } from '../lib/jsonld';
+import { absolute, ogImageAlt, site } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  current?: string;
+  bodyClass: string;
+  home?: boolean;
+  canonical?: boolean;
+  ogType?: string;
+  image?: string;
+  extraGraph?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  path,
+  current = '',
+  bodyClass,
+  home = false,
+  canonical = true,
+  ogType = 'website',
+  image = '/og.png',
+  extraGraph = [],
+} = Astro.props;
+
+const pageUrl = absolute(path);
+const imageUrl = absolute(image);
+const graph = pageGraph({ title, description, path }, extraGraph);
+const json = JSON.stringify(graph, null, 2);
+const indexed = !site.robots.includes('noindex');
+
+const utility = [
+  { id: 'about', href: '/about/', label: 'About' },
+  { id: 'masthead', href: '/masthead/', label: 'Masthead' },
+  { id: 'standards', href: '/standards/', label: 'Standards' },
+];
+
+const sections = [
+  { id: 'home', href: '/', label: 'Home' },
+  { id: 'city-council', href: '/city-council/', label: 'City Council' },
+  { id: 'public-safety', href: '/public-safety/', label: 'Public Safety' },
+  { id: 'schools', href: '/schools/', label: 'Schools' },
+  { id: 'growth-housing', href: '/growth-housing/', label: 'Growth & Housing' },
+  { id: 'business', href: '/business/', label: 'Business' },
+  { id: 'transportation', href: '/transportation/', label: 'Transportation' },
+  { id: 'records', href: '/records/', label: 'Records' },
+  { id: 'opinion', href: '/opinion/', label: 'Opinion' },
+  { id: 'community', href: '/community/', label: 'Community', board: true },
+  { id: 'neighborhoods', href: '/neighborhoods/', label: 'Neighborhoods' },
+  { id: 'tips', href: '/tips/', label: 'Tips' },
+];
+
+const newsroom = [
+  { id: 'about', href: '/about/', label: 'About' },
+  { id: 'masthead', href: '/masthead/', label: 'Masthead' },
+  { id: 'authors', href: '/authors/', label: 'Authors' },
+  { id: 'standards', href: '/standards/', label: 'Standards' },
+  { id: 'tips', href: '/tips/', label: 'Tips and contact' },
+  { id: 'support', href: '/support/', label: 'Support' },
+  { id: 'advertise', href: '/advertise/', label: 'Advertise' },
+  { id: 'press-releases', href: '/press-releases/', label: 'Press releases' },
+  { id: 'story-template', href: '/story-template/', label: 'Story template' },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- SITE name: {site.name} -->
+    <!-- SITE city: {site.city} -->
+    <!-- SITE email: {site.email} -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <meta name="robots" content={site.robots}>
+    <meta name="author" content={site.founderName}>
+    {canonical && <link rel="canonical" href={pageUrl}>}
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+    <meta name="format-detection" content="telephone=no">
+    <meta property="og:site_name" content={site.name}>
+    <meta property="og:locale" content={site.locale}>
+    <meta property="og:type" content={ogType}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={pageUrl}>
+    <meta property="og:image" content={imageUrl}>
+    <meta property="og:image:alt" content={ogImageAlt()}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={imageUrl}>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/newsreader-text.woff2" as="font" type="font/woff2" crossorigin>
+    <script is:inline src="/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script type="application/ld+json" is:inline set:html={`\n${json}\n    `}></script>
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="topbar">
+      <nav aria-label="Newsroom">
+        <ul class="utility">
+          {utility.map((item) => (
+            <li><a href={item.href} aria-current={current === item.id ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle hidden>Dark</button>
+    </div>
+    <header class="masthead">
+      <div class="brand">
+        {home ? (
+          <p class="wordmark">
+            <span class="visually-hidden">{site.name}</span>
+            <span class="wordmark-place" aria-hidden="true">{site.city}</span>
+            <span class="wordmark-news" aria-hidden="true">{site.nameplate}</span>
+          </p>
+        ) : (
+          <a class="wordmark" href="/">
+            <span class="visually-hidden">{site.name}</span>
+            <span class="wordmark-place" aria-hidden="true">{site.city}</span>
+            <span class="wordmark-news" aria-hidden="true">{site.nameplate}</span>
+          </a>
+        )}
+        <p class="brand-note"><em>{site.tagline}</em><span class="edition">{site.city}, {site.region}</span></p>
+      </div>
+    </header>
+    <nav class="section-nav" aria-label="Sections">
+      <ul>
+        {sections.map((item) => (
+          <li class={item.board ? 'nav-board' : undefined}>
+            <a href={item.href} aria-current={current === item.id ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <slot />
+    <footer class="colophon">
+      <div class="sheet colophon-frame">
+        <div class="colophon-inner">
+          <div class="footer-grid">
+            <div>
+              <p class="colophon-name">{site.name}</p>
+              <p>Independent, nonpartisan, document-driven local news for {site.city}, {site.region}.</p>
+              <p>{site.founderName}, {site.founderRole}</p>
+              <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+            </div>
+            <nav class="footer-nav" aria-label="About and contact">
+              <h2>Newsroom</h2>
+              <ul>
+                {newsroom.map((item) => (
+                  <li><a href={item.href} aria-current={current === item.id ? 'page' : undefined}>{item.label}</a></li>
+                ))}
+              </ul>
+            </nav>
+            <nav class="footer-nav" aria-label="Coverage">
+              <h2>Desks</h2>
+              <ul>
+                {sections.filter((item) => item.id !== 'home').map((item) => (
+                  <li class={item.board ? 'nav-board' : undefined}>
+                    <a href={item.href} aria-current={current === item.id ? 'page' : undefined}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          <div class="footer-newsletter">
+            <Newsletter id="newsletter-footer" />
+          </div>
+          <p class="legal">© {site.year} {site.name}.{indexed ? '' : ' This preview is not in search engines yet.'}</p>
+        </div>
+      </div>
+    </footer>
+    <script is:inline src="/js/theme.js"></script>
+    <script is:inline src="/js/site.js"></script>
+  </body>
+</html>

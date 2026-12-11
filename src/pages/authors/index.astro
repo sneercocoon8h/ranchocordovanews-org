@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPublishedAuthors, getPublishedStories, storiesForAuthor } from '../../lib/content';
+import { site } from '../../lib/site';
+
+const people = await getPublishedAuthors();
+const stories = await getPublishedStories();
+const title = `Authors | ${site.name}`;
+const description = people.length === 0
+  ? `Author page template. Author — coming soon. No biography is published.`
+  : `Authors at ${site.name}.`;
+---
+<Base title={title} description={description} path="/authors/" current="authors" bodyClass="page-about">
+{people.length === 0 ? (
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Template</p>
+      <h1>Authors</h1>
+      <p class="lead">This is the template for one author page. No reporter is listed yet.</p>
+      <article class="slot-card">
+        <h2>Author — coming soon</h2>
+        <p>Role — coming soon.</p>
+        <p>Biography — coming soon. It will say what this person covers in {site.city}, and it will not invent a résumé.</p>
+        <p><a href={"mailto:" + site.email}>{site.email}</a></p>
+      </article>
+      <p class="fine">The staff list lives on the <a href="/masthead/">masthead</a>.</p>
+    </article>
+  </main>
+) : (
+<main id="main" tabindex="-1">
+  <article class="sheet measure prose">
+    <p class="kicker">Newsroom</p>
+    <h1>Authors</h1>
+    <p class="lead">People writing for {site.name}.</p>
+    {people.map((person) => {
+      const own = storiesForAuthor(stories, person.id);
+      return (
+        <article class="slot-card">
+          <h2><a href={`/authors/${person.id}/`}>{person.data.name}</a></h2>
+          <p>{person.data.role}</p>
+          <p>{person.data.bio}</p>
+          {person.data.email && <p><a href={`mailto:${person.data.email}`}>{person.data.email}</a></p>}
+          {own.length > 0 && (
+            <ul>
+              {own.map((story) => <li><a href={`/stories/${story.id}/`}>{story.data.title}</a></li>)}
+            </ul>
+          )}
+        </article>
+      );
+    })}
+    <p class="fine">The staff list lives on the <a href="/masthead/">masthead</a>.</p>
+  </article>
+</main>
+)}
+</Base>

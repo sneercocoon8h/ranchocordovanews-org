@@ -1,0 +1,250 @@
+---
+import Newsletter from './Newsletter.astro';
+import StoryCards from './StoryCards.astro';
+import type { Author, CommunityPost, Story } from '../lib/content';
+import { storiesForDesk } from '../lib/content';
+import { authorInfo, COMMUNITY_KINDS, DESK_NAMES, formatDate, labelClass, labelText } from '../lib/format';
+import { site } from '../lib/site';
+
+interface Props {
+  stories: Story[];
+  authors: Author[];
+  posts: CommunityPost[];
+}
+const { stories, authors, posts } = Astro.props;
+const lead = stories[0];
+const leadAuthor = lead ? authorInfo(lead.data.author, authors) : null;
+
+type RailItem =
+  | { type: 'story'; story: Story }
+  | { type: 'post'; post: CommunityPost }
+  | { type: 'placeholder'; key: 'public-safety' | 'growth' | 'community' | 'transportation' };
+
+const rail: RailItem[] = stories.slice(1, 5).map((story) => ({ type: 'story', story }));
+const fillers: RailItem[] = [
+  { type: 'placeholder', key: 'public-safety' },
+  { type: 'placeholder', key: 'growth' },
+  posts[0] ? { type: 'post', post: posts[0] } : { type: 'placeholder', key: 'community' },
+  { type: 'placeholder', key: 'transportation' },
+];
+for (const item of fillers) {
+  if (rail.length >= 4) break;
+  rail.push(item);
+}
+
+const sections = [
+  {
+    id: 'citycouncil',
+    title: 'City Council',
+    href: '/city-council/',
+    desk: 'city-council' as const,
+    cards: [
+      ['Agendas and votes', 'What the council scheduled, how it voted, and what the minutes say.'],
+      ['Budgets', 'Where the city’s money is assigned, in the budget documents themselves.'],
+      ['Contracts and spending', 'Public agreements and payments, explained in plain language.'],
+    ],
+  },
+  {
+    id: 'growth',
+    title: 'Growth & Housing',
+    href: '/growth-housing/',
+    desk: 'growth-housing' as const,
+    cards: [
+      ['Projects', 'What is proposed, and which public document describes it.'],
+      ['Housing', 'Housing proposals as they appear in planning records. None are filed here yet.'],
+      ['The public cost', 'Infrastructure and other spending attached to growth.'],
+    ],
+  },
+  {
+    id: 'business',
+    title: 'Business & Openings',
+    href: '/business/',
+    desk: 'business' as const,
+    cards: [
+      ['Filings', 'Licenses and other public business filings.'],
+      ['Openings', 'A slot for a new opening. Nothing has been confirmed.'],
+      ['The record', 'The document, linked when we have it.'],
+    ],
+  },
+  {
+    id: 'transport',
+    title: 'Transportation',
+    href: '/transportation/',
+    desk: 'transportation' as const,
+    cards: [
+      ['Projects', 'A transportation project slot. No project is named here yet.'],
+      ['Transit', 'Service and agency records, when coverage starts.'],
+      ['Contracts', 'Public agreements for streets and transit.'],
+    ],
+  },
+];
+
+const latestDesks = [
+  ['/city-council/', 'label label-original', 'Original reporting', 'City Council', 'Agendas, votes, and the public record.'],
+  ['/public-safety/', 'label label-soon', 'Coming soon', 'Public Safety', 'Reports and contracts the city has made public.'],
+  ['/schools/', 'label label-soon', 'Coming soon', 'Schools', 'Board agendas and budgets, once they are on the record.'],
+  ['/growth-housing/', 'label label-release', 'Press release', 'Growth & Housing', 'Projects and housing from zoning records and staff reports.'],
+  ['/business/', 'label label-soon', 'Coming soon', 'Business', 'Licenses, filings, and openings. None are listed yet.'],
+  ['/transportation/', 'label label-soon', 'Coming soon', 'Transportation', 'Projects and contracts from public documents.'],
+  ['/records/', 'label label-soon', 'Coming soon', 'Records', 'Agenda, permit, and contract trackers.'],
+  ['/opinion/', 'label label-soon', 'Coming soon', 'Opinion', 'Labeled opinion, kept apart from news.'],
+];
+---
+<main id="main" tabindex="-1">
+  <article class="sheet front">
+    <header class="front-intro">
+      <p class="kicker">Local news</p>
+      <h1>The paper is laid out.</h1>
+      <p>{site.name} is an independent, nonpartisan watchdog for {site.city}, {site.region}. We cover the city council, public safety, schools, growth and housing, business, and transportation from the public record.</p>
+    </header>
+    <Newsletter id="newsletter-home" />
+    <div class="lead-grid">
+      {lead && leadAuthor ? (
+        <article class="lead-slot">
+          <p class="labels"><span class={labelClass(lead.data.label)}>{labelText(lead.data.label)}</span></p>
+          <h2><a href={`/stories/${lead.id}/`}>{lead.data.title}</a></h2>
+          <p class="byline">By <a href={leadAuthor.href}>{leadAuthor.name}</a></p>
+          <p>{lead.data.dek}</p>
+          <p class="slot-meta">{formatDate(lead.data.date)}</p>
+          <a class="more" href={`/${lead.data.desk}/`}>{DESK_NAMES[lead.data.desk]}</a>
+        </article>
+      ) : (
+        <article class="lead-slot">
+          <p class="labels"><span class="label label-original">Original reporting</span><span class="label label-soon">Coming soon</span></p>
+          <h2>This space is for a reported story.</h2>
+          <p class="byline">By <a href="/authors/">Author — coming soon</a></p>
+          <p>When coverage starts, the lead will be something residents can check: a council vote, a budget line, a contract, or another public document. It will name the record it came from. See the <a href="/story-template/">story template</a> for how a piece will be built.</p>
+          <p class="slot-meta">Placeholder · Not a published story</p>
+          <a class="more" href="/city-council/">What the council desk will cover</a>
+        </article>
+      )}
+      <div class="rail">
+        {rail.map((item) => {
+          if (item.type === 'story') {
+            const author = authorInfo(item.story.data.author, authors);
+            return (
+              <article class="slot">
+                <p class="labels"><span class={labelClass(item.story.data.label)}>{labelText(item.story.data.label)}</span></p>
+                <h3><a href={`/stories/${item.story.id}/`}>{item.story.data.title}</a></h3>
+                <p>{item.story.data.dek}</p>
+                <p class="slot-meta">{formatDate(item.story.data.date)} · {author.name}</p>
+              </article>
+            );
+          }
+          if (item.type === 'post') {
+            return (
+              <article class="slot">
+                <p class="labels"><span class="label label-community">Community submission</span></p>
+                <h3><a href={`/community/${item.post.id}/`}>{item.post.data.title}</a></h3>
+                <p>{COMMUNITY_KINDS[item.post.data.kind]}. Not news reporting.</p>
+                <p class="slot-meta">{formatDate(item.post.data.date)}</p>
+              </article>
+            );
+          }
+          if (item.key === 'public-safety') {
+            return (
+              <article class="slot">
+                <p class="labels"><span class="label label-original">Original reporting</span><span class="label label-soon">Coming soon</span></p>
+                <h3><a href="/public-safety/">Public Safety</a></h3>
+                <p>Department budgets, agreements, and reports the city has already made public.</p>
+                <p class="slot-meta">Placeholder · Not a published story</p>
+              </article>
+            );
+          }
+          if (item.key === 'growth') {
+            return (
+              <article class="slot">
+                <p class="labels"><span class="label label-release">Press release</span><span class="label label-soon">Coming soon</span></p>
+                <h3><a href="/growth-housing/">Growth &amp; Housing</a></h3>
+                <p>A press-release slot. Nothing has been submitted.</p>
+                <p class="slot-meta">Placeholder · Not a published story</p>
+              </article>
+            );
+          }
+          if (item.key === 'community') {
+            return (
+              <article class="slot">
+                <p class="labels"><span class="label label-community">Community submission</span><span class="label label-soon">Coming soon</span></p>
+                <h3><a href="/community/">Community board</a></h3>
+                <p>Events, announcements, and letters. Not news reporting.</p>
+                <p class="slot-meta">Placeholder · Not a published story</p>
+              </article>
+            );
+          }
+          return (
+            <article class="slot">
+              <p class="labels"><span class="label label-soon">Coming soon</span></p>
+              <h3><a href="/transportation/">Transportation</a></h3>
+              <p>Roads, transit, and other public travel records.</p>
+              <p class="slot-meta">Placeholder · Not a published story</p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+    <aside class="sponsor-slot" aria-label="Sponsor">
+      <p class="labels"><span class="label label-sponsor">Sponsor</span><span class="label label-soon">Coming soon</span></p>
+      <h2>Local sponsor spot</h2>
+      <p>Paid placements will sit here, labeled Sponsor, and kept apart from reporting. No sponsor is signed. <a href="/advertise/">How sponsorship will work</a>.</p>
+    </aside>
+    <section class="desk" aria-labelledby="latest">
+      <div class="desk-head">
+        <h2 id="latest">Latest</h2>
+      </div>
+      {stories.length > 0 ? (
+        <ul class="latest">
+          {stories.map((story) => (
+            <li>
+              <a href={`/stories/${story.id}/`}>
+                <p class="labels"><span class={labelClass(story.data.label)}>{labelText(story.data.label)}</span></p>
+                <span>
+                  <span class="latest-title">{story.data.title}</span>
+                  <span class="latest-dek">{story.data.dek}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul class="latest">
+          {latestDesks.map((row) => (
+            <li>
+              <a href={row[0]}>
+                <p class="labels"><span class={row[1]}>{row[2]}</span></p>
+                <span>
+                  <span class="latest-title">{row[3]}</span>
+                  <span class="latest-dek">{row[4]}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+    {sections.map((section) => {
+      const deskStories = storiesForDesk(stories, section.desk);
+      return (
+        <section class="desk" aria-labelledby={section.id}>
+          <div class="desk-head">
+            <h2 id={section.id}>{section.title}</h2>
+            <a href={section.href}>Desk</a>
+          </div>
+          {deskStories.length > 0 ? (
+            <StoryCards stories={deskStories} authors={authors} deck={false} />
+          ) : (
+            <div class="beat-grid">
+              {section.cards.map((card) => (
+                <article class="slot-card">
+                  <p class="labels"><span class="label label-soon">Coming soon</span></p>
+                  <h3>{card[0]}</h3>
+                  <p>{card[1]}</p>
+                  <p class="slot-meta">Placeholder · Not a published story</p>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+      );
+    })}
+  </article>
+</main>

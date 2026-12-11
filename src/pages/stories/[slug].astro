@@ -1,0 +1,68 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getAllAuthors, getPublishedStories } from '../../lib/content';
+import { authorInfo, formatDate, labelClass, labelText } from '../../lib/format';
+import { newsArticle } from '../../lib/jsonld';
+import { absolute, site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const stories = await getPublishedStories();
+  const authors = await getAllAuthors();
+  return stories.map((story) => ({
+    params: { slug: story.id },
+    props: { story, authors },
+  }));
+}
+
+const { story, authors } = Astro.props;
+const { Content } = await render(story);
+const author = authorInfo(story.data.author, authors);
+const path = `/stories/${story.id}/`;
+const title = `${story.data.title} | ${site.name}`;
+const description = story.data.dek;
+const image = story.data.image || '';
+const article = newsArticle({
+  title: story.data.title,
+  description,
+  path,
+  date: story.data.date,
+  authorName: author.name,
+  authorUrl: absolute(author.href),
+  image: image || undefined,
+});
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  bodyClass="page-story"
+  ogType="article"
+  image={image || '/og.png'}
+  extraGraph={[article]}
+>
+  <main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="labels"><span class={labelClass(story.data.label)}>{labelText(story.data.label)}</span></p>
+      <h1>{story.data.title}</h1>
+      <p class="byline">By <a href={author.href}>{author.name}</a></p>
+      <p class="lead">{story.data.dek}</p>
+      <p class="slot-meta"><time datetime={story.data.date.toISOString().slice(0, 10)}>{formatDate(story.data.date)}</time></p>
+      {image && <img class="story-image" src={image} alt="">}
+      {story.data.neighborhoods.length > 0 && (
+        <p class="tag">{story.data.neighborhoods.join(' · ')}</p>
+      )}
+      <Content />
+      {story.data.source_documents.length > 0 && (
+        <aside class="sources" aria-label="Source documents">
+          <h2>Source documents</h2>
+          <ul>
+            {story.data.source_documents.map((source) => (
+              <li><a href={source.url}>{source.title}</a></li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </article>
+  </main>
+</Base>

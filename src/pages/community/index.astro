@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPublishedPosts } from '../../lib/content';
+import { COMMUNITY_KINDS, formatDate } from '../../lib/format';
+import { site } from '../../lib/site';
+
+const posts = await getPublishedPosts();
+const title = `Community board | ${site.name}`;
+const description = posts.length === 0
+  ? `Not news reporting. A board for ${site.city} events, announcements, and letters. Nothing is posted yet.`
+  : `Not news reporting. Community submissions for ${site.city}.`;
+---
+<Base title={title} description={description} path="/community/" current="community" bodyClass="page-board">
+{posts.length === 0 ? (
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose board">
+      <p class="board-banner">Not news reporting</p>
+      <p class="kicker">Community board</p>
+      <h1>Events, announcements, and letters</h1>
+      <p class="lead">This board is for community submissions. It is not a news desk. Items here will be labeled Community submission, not Original reporting.</p>
+      <div class="beat-grid">
+          <article class="slot-card">
+            <p class="labels"><span class="label label-community">Community submission</span><span class="label label-soon">Coming soon</span></p>
+            <h2>Events — coming soon</h2>
+            <p>A public event notice will go here once the board is open.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-community">Community submission</span><span class="label label-soon">Coming soon</span></p>
+            <h2>Announcements — coming soon</h2>
+            <p>A short announcement from a local group will go here.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="labels"><span class="label label-community">Community submission</span><span class="label label-soon">Coming soon</span></p>
+            <h2>Letters — coming soon</h2>
+            <p>A letter will go here, separate from reported news.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+      </div>
+      <p>To offer an item, write <a href={"mailto:" + site.email + "?subject=Community%20submission"}>{site.email}</a> and say it is a community submission. Opinion essays that argue a view belong on the <a href="/opinion/">opinion</a> desk, still labeled as opinion.</p>
+    </article>
+  </main>
+) : (
+<main id="main" tabindex="-1">
+  <article class="sheet measure prose board">
+    <p class="board-banner">Not news reporting</p>
+    <p class="kicker">Community board</p>
+    <h1>Events, announcements, and letters</h1>
+    <p class="lead">This board is for community submissions. It is not a news desk. Items here are labeled Community submission, not Original reporting.</p>
+    <div class="beat-grid">
+      {posts.map((post) => (
+        <article class="slot-card">
+          <p class="labels"><span class="label label-community">Community submission</span></p>
+          <h2><a href={`/community/${post.id}/`}>{post.data.title}</a></h2>
+          <p>{COMMUNITY_KINDS[post.data.kind]}</p>
+          <p class="slot-meta">{formatDate(post.data.date)}</p>
+        </article>
+      ))}
+    </div>
+    <p>To offer an item, write <a href={"mailto:" + site.email + "?subject=Community%20submission"}>{site.email}</a> and say it is a community submission. Opinion essays that argue a view belong on the <a href="/opinion/">opinion</a> desk, still labeled as opinion.</p>
+  </article>
+</main>
+)}
+</Base>

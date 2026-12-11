@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/site';
+const title = `About ${site.name} | Independent Local News`;
+const description = `${site.name} is an independent newsroom founded by ${site.founderName}, a Sacramento State communications alumnus and 12-year ${site.city} resident.`;
+---
+
+<Base title={title} description={description} path="/about/" current="about" bodyClass="page-about">
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">About</p>
+      <h1>Who we are</h1>
+      <h2>The newsroom</h2>
+      <p>{site.name} is an independent local news and watchdog publication for {site.city}, {site.region}, in the Sacramento area. We report on city hall, the city council, public money, development, and the community.</p>
+      <p>We are nonpartisan. We start with the public record, we ask hard questions, and we write for residents rather than for officials or a political side.</p>
+      <p>The public newsroom address is <a href={"mailto:" + site.email}>{site.email}</a>. Who works here will be listed on the <a href="/masthead/">masthead</a>. That list is still a placeholder.</p>
+      <h2>The founder</h2>
+      <p>{site.founderName} is the founder and editor. He is a Sacramento State communications alumnus and has lived in {site.city} for 12 years.</p>
+      <h2>Why it exists</h2>
+      <p>{site.city}’s council agendas, budgets, and development decisions are public. They are also dense, and they shape what gets built, funded, and maintained. This newsroom exists to read those records, check them, and explain them in plain language.</p>
+      <p>A city of this size makes specific decisions every month: a budget line, a contract, a vote on a Tuesday night. Local news is how those decisions stay visible.</p>
+      <h2>Independence</h2>
+      <p>No party, advertiser, donor, or official directs our coverage. We do not endorse candidates. When the newsroom has financial support to disclose, it will be listed on the standards page, and it will not buy a story.</p>
+      <p>The rules for accuracy, fairness, corrections, and conflicts of interest are published in our <a href="/standards/">editorial standards</a>. To send a tip, use the <a href="/tips/">tips and contact</a> page.</p>
+    </article>
+  </main>
+</Base>

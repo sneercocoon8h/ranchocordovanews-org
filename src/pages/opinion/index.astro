@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryCards from '../../components/StoryCards.astro';
+import { getAllAuthors, getPublishedStories } from '../../lib/content';
+import { site } from '../../lib/site';
+
+const stories = (await getPublishedStories()).filter((story) => story.data.desk === 'opinion');
+const authors = await getAllAuthors();
+const title = `Opinion and Letters | ${site.name}`;
+const description = `Coming soon: labeled opinion and letters for ${site.name}, kept separate from reported news. No endorsements.`;
+---
+<Base title={title} description={description} path="/opinion/" current="opinion" bodyClass="page-desk">
+{stories.length === 0 ? (
+<main id="main" tabindex="-1">
+    <article class="sheet measure prose">
+      <p class="kicker">Coming soon</p>
+      <h1>Opinion and letters</h1>
+      <p class="lead">Opinion and letters will be labeled as opinion. They are not news. This newsroom does not endorse candidates or parties. No letter has been published here.</p>
+      <div class="beat-grid deck">
+          <article class="slot-card">
+            <p class="slot-flag">Coming soon</p>
+            <h3>Opinion</h3>
+            <p>An argument, marked as opinion, and kept apart from a news story.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="slot-flag">Coming soon</p>
+            <h3>Letters</h3>
+            <p>A place for residents to write, once the desk is open.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+          <article class="slot-card">
+            <p class="slot-flag">Coming soon</p>
+            <h3>Not an endorsement</h3>
+            <p>Asking a hard question is the job. Backing a campaign is not.</p>
+            <p class="slot-meta">Placeholder · Not a published story</p>
+          </article>
+      </div>
+      <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a>.</p>
+    </article>
+  </main>
+) : (
+<main id="main" tabindex="-1">
+  <article class="sheet measure prose">
+    <h1>Opinion and letters</h1>
+    <p class="lead">Opinion and letters will be labeled as opinion. They are not news. This newsroom does not endorse candidates or parties.</p>
+    <StoryCards stories={stories} authors={authors} />
+    <p class="fine">Have a document that belongs on this desk? <a href="/tips/">Send a tip</a>.</p>
+  </article>
+</main>
+)}
+</Base>
