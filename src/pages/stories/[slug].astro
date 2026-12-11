@@ -39,10 +39,11 @@ const article = newsArticle({
   bodyClass="page-story"
   ogType="article"
   image={image || '/og.png'}
-  extraGraph={[article]}
+  extraGraph={story.data.sample ? [] : [article]}
 >
   <main id="main" tabindex="-1">
     <article class="sheet measure prose">
+      {story.data.sample ? <p class="template-banner">SAMPLE — preview content compiled from public records, not yet verified with the businesses</p> : null}
       <p class="labels"><span class={labelClass(story.data.label)}>{labelText(story.data.label)}</span></p>
       <h1>{story.data.title}</h1>
       <p class="byline">By <a href={author.href}>{author.name}</a></p>
@@ -53,7 +54,17 @@ const article = newsArticle({
         <p class="tag">{story.data.neighborhoods.join(' · ')}</p>
       )}
       <Content />
-      {story.data.source_documents.length > 0 && (
+      {story.data.sample && story.data.source_documents.length > 0 ? (
+        <aside class="sources" aria-label="Public record">
+          <h2>Public Record</h2>
+          {story.data.source_documents.map((source) => (
+            <div>
+              <p><strong>Source Document.</strong> {source.title}</p>
+              <p><strong>Direct Link.</strong> <a href={source.url} rel="noopener noreferrer">{source.url}</a></p>
+            </div>
+          ))}
+        </aside>
+      ) : story.data.source_documents.length > 0 && (
         <aside class="sources" aria-label="Source documents">
           <h2>Source documents</h2>
           <ul>

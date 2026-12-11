@@ -43,7 +43,9 @@ export const GET: APIRoute = async () => {
   const base = origin();
   const urls = [
     ...STATIC_PATHS.map((path) => ({ loc: `${base}${path}`, lastmod: STATIC_LASTMOD })),
-    ...stories.map((story) => ({ loc: `${base}/stories/${story.id}/`, lastmod: utcDate(story.data.date) })),
+    ...stories
+      .filter((story) => story.data.sample !== true)
+      .map((story) => ({ loc: `${base}/stories/${story.id}/`, lastmod: utcDate(story.data.date) })),
     ...authors.map((author) => ({ loc: `${base}/authors/${author.id}/`, lastmod: STATIC_LASTMOD })),
     ...posts.map((post) => ({ loc: `${base}/community/${post.id}/`, lastmod: utcDate(post.data.date) })),
   ];

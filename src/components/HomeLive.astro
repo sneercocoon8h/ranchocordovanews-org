@@ -101,6 +101,7 @@ const latestDesks = [
     <div class="lead-grid">
       {lead && leadAuthor ? (
         <article class="lead-slot">
+          {lead.data.sample ? <p class="template-banner">SAMPLE — preview content compiled from public records, not yet verified with the businesses</p> : null}
           <p class="labels"><span class={labelClass(lead.data.label)}>{labelText(lead.data.label)}</span></p>
           <h2><a href={`/stories/${lead.id}/`}>{lead.data.title}</a></h2>
           <p class="byline">By <a href={leadAuthor.href}>{leadAuthor.name}</a></p>
@@ -124,6 +125,7 @@ const latestDesks = [
             const author = authorInfo(item.story.data.author, authors);
             return (
               <article class="slot">
+                {item.story.data.sample ? <p class="template-banner">SAMPLE — preview content compiled from public records, not yet verified with the businesses</p> : null}
                 <p class="labels"><span class={labelClass(item.story.data.label)}>{labelText(item.story.data.label)}</span></p>
                 <h3><a href={`/stories/${item.story.id}/`}>{item.story.data.title}</a></h3>
                 <p>{item.story.data.dek}</p>
@@ -196,7 +198,10 @@ const latestDesks = [
           {stories.map((story) => (
             <li>
               <a href={`/stories/${story.id}/`}>
-                <p class="labels"><span class={labelClass(story.data.label)}>{labelText(story.data.label)}</span></p>
+                <p class="labels">
+                  {story.data.sample ? <span class="template-banner">SAMPLE — preview content compiled from public records, not yet verified with the businesses</span> : null}
+                  <span class={labelClass(story.data.label)}>{labelText(story.data.label)}</span>
+                </p>
                 <span>
                   <span class="latest-title">{story.data.title}</span>
                   <span class="latest-dek">{story.data.dek}</span>

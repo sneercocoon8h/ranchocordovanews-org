@@ -16,6 +16,7 @@ export const LABELS = {
   'press-release': { text: 'Press release', className: 'label label-release' },
   'community-submission': { text: 'Community submission', className: 'label label-community' },
   sponsor: { text: 'Sponsor', className: 'label label-sponsor' },
+  sample: { text: 'Sample', className: 'label label-sample' },
 } as const;
 
 export type StoryLabel = keyof typeof LABELS;

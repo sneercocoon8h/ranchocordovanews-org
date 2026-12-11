@@ -12,7 +12,7 @@ const desks = [
   'opinion',
 ] as const;
 
-const labels = ['original-reporting', 'press-release', 'community-submission', 'sponsor'] as const;
+const labels = ['original-reporting', 'press-release', 'community-submission', 'sponsor', 'sample'] as const;
 
 const story = z.object({
   title: z.string(),
@@ -32,6 +32,7 @@ const story = z.object({
     .default([]),
   image: z.string().optional(),
   draft: z.boolean().default(false),
+  sample: z.boolean().default(false),
 });
 
 const author = z.object({

@@ -789,6 +789,10 @@ address {
   border-width: 2px;
 }
 
+.label-sample {
+  border-style: dashed;
+}
+
 .label-soon {
   border-color: var(--rule-soft);
   color: var(--muted);

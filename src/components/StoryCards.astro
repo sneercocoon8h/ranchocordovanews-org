@@ -14,6 +14,7 @@ const { stories, authors, deck = true } = Astro.props;
     const author = authorInfo(story.data.author, authors);
     return (
       <article class="slot-card">
+        {story.data.sample ? <p class="template-banner">SAMPLE — preview content compiled from public records, not yet verified with the businesses</p> : null}
         <p class="labels"><span class={labelClass(story.data.label)}>{labelText(story.data.label)}</span></p>
         <h3><a href={`/stories/${story.id}/`}>{story.data.title}</a></h3>
         <p>{story.data.dek}</p>

@@ -114,6 +114,7 @@ content:
             - { value: press-release, label: Press release }
             - { value: community-submission, label: Community submission }
             - { value: sponsor, label: Sponsor }
+            - { value: sample, label: Sample }
       - name: source_documents
         label: Source documents
         type: object
@@ -132,6 +133,10 @@ content:
         type: boolean
         default: true
         description: Leave this on until the story is ready. The site build skips drafts.
+      - name: sample
+        type: boolean
+        default: false
+        description: Sample preview compiled from a public record. The site shows a SAMPLE banner and leaves the story out of the sitemap.
       - name: body
         label: Story
         type: rich-text
