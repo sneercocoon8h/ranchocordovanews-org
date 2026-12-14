@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ranchocordovanews.net/sitemap.xml
+Sitemap: https://ranchocordovanews.org/sitemap.xml

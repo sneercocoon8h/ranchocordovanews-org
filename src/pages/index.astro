@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
 import HomeLive from '../components/HomeLive.astro';
 import { getAllAuthors, getPublishedPosts, getPublishedStories } from '../lib/content';
 import { site } from '../lib/site';
@@ -21,13 +22,7 @@ const description = stories.length === 0
         <h1>The paper is laid out. The stories are not.</h1>
         <p>{site.name} is an independent, nonpartisan watchdog for {site.city}, {site.region}. We will cover the city council, public safety, schools, growth and housing, business, and transportation from the public record. Every item below is a placeholder. None of it is a reported story.</p>
       </header>
-      <form class="newsletter" aria-labelledby="newsletter-home">
-        <h2 id="newsletter-home">Newsletter launching soon</h2>
-        <p>No list is open. This form does not send mail or store an address.</p>
-        <label for="newsletter-home-email">Email</label>
-        <input id="newsletter-home-email" name="email" type="email" autocomplete="email" disabled>
-        <button type="submit" disabled>Newsletter launching soon</button>
-      </form>
+      <Newsletter id="newsletter-home" />
       <div class="lead-grid">
         <article class="lead-slot">
           <p class="labels"><span class="label label-original">Original reporting</span><span class="label label-soon">Coming soon</span></p>

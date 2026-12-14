@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
 import { getAllAuthors, getPublishedStories } from '../../lib/content';
 import { authorInfo, formatDate, labelClass, labelText } from '../../lib/format';
 import { newsArticle } from '../../lib/jsonld';
@@ -74,6 +75,7 @@ const article = newsArticle({
           </ul>
         </aside>
       )}
+      <Newsletter id="newsletter-story" heading="Get new stories by email" />
     </article>
   </main>
 </Base>

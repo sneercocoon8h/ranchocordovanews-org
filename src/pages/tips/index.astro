@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { site } from '../../lib/site';
 const title = `News Tips & Contact | ${site.name}`;
-const description = `Send a news tip about ${site.city} city hall, the city council, public spending, or community news. Email ${site.email}.`;
+const description = `Send a news tip about ${site.city} city hall, the city council, public spending, or community news.`;
 ---
 
 <Base title={title} description={description} path="/tips/" current="tips" bodyClass="page-tips">
@@ -12,7 +12,7 @@ const description = `Send a news tip about ${site.city} city hall, the city coun
       <h1>Tips and contact</h1>
       <p class="lead">If you know something residents of {site.city} should know, send it. A tip can be a document, a vote, a contract, or a short note about what happened.</p>
       <h2>How to send a tip</h2>
-      <p>Email the newsroom at <a href={"mailto:" + site.email + "?subject=News%20tip"}>{site.email}</a>. A useful subject line is “News tip.” Say what happened, when, and where. Attach public records if you have them. A few sentences are enough to start. {site.founderName}, the founder and editor, can also be reached at <a href={"mailto:" + site.founderEmail}>{site.founderEmail}</a>.</p>
+      <p>The newsroom email address is coming soon. Until it opens, email {site.founderName}, the founder and editor, at <a href={"mailto:" + site.founderEmail + "?subject=News%20tip"}>{site.founderEmail}</a>. A useful subject line is “News tip.” Say what happened, when, and where. Attach public records if you have them. A few sentences are enough to start.</p>
       <h2>What helps</h2>
       <ul>
         <li>City hall and {site.city} City Council agendas, votes, and decisions</li>
@@ -27,7 +27,7 @@ const description = `Send a news tip about ${site.city} city hall, the city coun
       <p>Email is not a private channel. The companies that carry it can read it. Do not write from a city account or a workplace device if that would expose you. If you need to keep your name out of the first message, say so, and leave identifying details out until we agree how to continue.</p>
       <p>The full rule is in our <a href="/standards/#sources">standards on sources</a>.</p>
       <h2>Launch notes</h2>
-      <p>Want an email when coverage begins? Write to <a href={"mailto:" + site.founderEmail + "?subject=Newsletter%20interest&body=Please%20let%20me%20know%20when%20" + encodeURIComponent(site.name) + "%20launches.%0A%0A"}>{site.founderEmail}</a> with the subject “Newsletter interest.” We will use that address to send a launch note. There is no tracking and no third-party list.</p>
+      <p>Want an email when coverage begins? Write to <a href={"mailto:" + site.founderEmail + "?subject=Newsletter%20interest&body=Please%20let%20me%20know%20when%20" + encodeURIComponent(site.name) + "%20launches.%0A%0A"}>{site.founderEmail}</a> with the subject “Newsletter interest.” We will use that address to send a launch note.</p>
       <h2>The editor</h2>
       <address>
         {site.founderName}<br>
