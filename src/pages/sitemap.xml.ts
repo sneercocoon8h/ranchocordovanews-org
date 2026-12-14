@@ -28,7 +28,7 @@ const STATIC_PATHS = [
   '/press-releases/',
 ];
 
-const STATIC_LASTMOD = '2026-12-11';
+const STATIC_LASTMOD = '2026-12-13';
 
 function escapeXml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

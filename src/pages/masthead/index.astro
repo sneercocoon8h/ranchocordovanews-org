@@ -5,7 +5,7 @@ import { site } from '../../lib/site';
 
 const people = await getPublishedAuthors();
 const title = `Masthead | ${site.name}`;
-const description = `Who is responsible for ${site.name}. Editor — coming soon. Newsroom email ${site.email}.`;
+const description = `Who is responsible for ${site.name}. Editor — coming soon.`;
 ---
 <Base title={title} description={description} path="/masthead/" current="masthead" bodyClass="page-about">
 {people.length === 0 ? (
@@ -18,7 +18,7 @@ const description = `Who is responsible for ${site.name}. Editor — coming soon
         <li><strong>Editor</strong> — coming soon</li>
         <li><strong>Author</strong> — coming soon. <a href="/authors/">Author page template</a></li>
       </ul>
-      <p>Public newsroom email: <a href={"mailto:" + site.email}>{site.email}</a></p>
+      <p>Public newsroom email: coming soon. Until then, use the <a href="/tips/">tips and contact</a> page.</p>
       <p>{site.founderName} is the founder. A biography is on the <a href="/about/">about</a> page. Standards for the work are on the <a href="/standards/">standards</a> page.</p>
     </article>
   </main>
@@ -34,7 +34,7 @@ const description = `Who is responsible for ${site.name}. Editor — coming soon
         <li><strong>{person.data.role}</strong> — <a href={`/authors/${person.id}/`}>{person.data.name}</a></li>
       ))}
     </ul>
-    <p>Public newsroom email: <a href={"mailto:" + site.email}>{site.email}</a></p>
+    <p>Public newsroom email: coming soon. Until then, use the <a href="/tips/">tips and contact</a> page.</p>
     <p>{site.founderName} is the founder. A biography is on the <a href="/about/">about</a> page. Standards for the work are on the <a href="/standards/">standards</a> page.</p>
   </article>
 </main>

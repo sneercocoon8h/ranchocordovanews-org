@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
 import { site } from '../../lib/site';
 import { templateArticle } from '../../lib/jsonld';
 const title = `Story template | ${site.name}`;
@@ -26,6 +27,7 @@ const description = `A template for a future story. Not a published article. No 
         </ul>
         <p class="slot-meta">Placeholder links · Not real documents</p>
       </aside>
+      <Newsletter id="newsletter-story" heading="Get new stories by email" />
       <p class="fine">Staff list: <a href="/masthead/">Masthead</a>. Author page template: <a href="/authors/">Authors</a>.</p>
     </article>
   </main>

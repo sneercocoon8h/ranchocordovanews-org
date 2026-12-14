@@ -34,6 +34,13 @@ const imageUrl = absolute(image);
 const graph = pageGraph({ title, description, path }, extraGraph);
 const json = JSON.stringify(graph, null, 2);
 const indexed = !site.robots.includes('noindex');
+const gaId = site.gaMeasurementId;
+const gaInit = `
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '${gaId}');
+    `;
 
 const utility = [
   { id: 'about', href: '/about/', label: 'About' },
@@ -73,7 +80,7 @@ const newsroom = [
   <head>
     <!-- SITE name: {site.name} -->
     <!-- SITE city: {site.city} -->
-    <!-- SITE email: {site.email} -->
+    <!-- SITE email: {site.emailLive ? site.email : 'coming soon (newsroom address not set up yet)'} -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{title}</title>
@@ -102,6 +109,8 @@ const newsroom = [
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preload" href="/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/newsreader-text.woff2" as="font" type="font/woff2" crossorigin>
+    {gaId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>}
+    {gaId && <script is:inline set:html={gaInit}></script>}
     <script is:inline src="/js/theme-init.js"></script>
     <link rel="stylesheet" href="/css/styles.css">
     <script type="application/ld+json" is:inline set:html={`\n${json}\n    `}></script>
@@ -154,7 +163,9 @@ const newsroom = [
               <p class="colophon-name">{site.name}</p>
               <p>Independent, nonpartisan, document-driven local news for {site.city}, {site.region}.</p>
               <p>{site.founderName}, {site.founderRole}</p>
-              <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+              {site.emailLive
+                ? <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+                : <p>Newsroom email coming soon. <a href="/tips/">Tips and contact</a></p>}
             </div>
             <nav class="footer-nav" aria-label="About and contact">
               <h2>Newsroom</h2>

@@ -17,7 +17,7 @@ export function pageGraph(page: PageMeta, extra: Record<string, unknown>[] = [])
         '@id': orgId,
         name: site.name,
         url: `${origin()}/`,
-        email: site.email,
+        ...(site.emailLive ? { email: site.email } : {}),
         publishingPrinciples: absolute('/standards/'),
         masthead: absolute('/masthead/'),
         ethicsPolicy: absolute('/standards/'),

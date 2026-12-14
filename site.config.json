@@ -4,7 +4,8 @@
   "city": "Rancho Cordova",
   "region": "California",
   "email": "news@ranchocordovanews.org",
-  "origin": "https://ranchocordovanews.net",
+  "emailLive": false,
+  "origin": "https://ranchocordovanews.org",
   "locale": "en_US",
   "language": "en-US",
   "founderName": "Jonathan Armstrong",
@@ -12,5 +13,6 @@
   "founderEmail": "mail@jonathanarm.com",
   "year": 2026,
   "robots": "noindex, nofollow",
-  "tagline": "Independent local news"
+  "tagline": "Independent local news",
+  "gaMeasurementId": "G-YT4H1LFQ6W"
 }

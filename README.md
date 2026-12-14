@@ -1,6 +1,6 @@
 # Rancho Cordova News
 
-Static site for [Rancho Cordova News](https://ranchocordovanews.net/), an independent, nonpartisan local newsroom. Stories, authors, and community-board posts are Markdown files. [Pages CMS](https://pagescms.org) edits those files in this repository. Cloudflare Pages builds the site.
+Static site for [Rancho Cordova News](https://ranchocordovanews.org/), an independent, nonpartisan local newsroom. Stories, authors, and community-board posts are Markdown files. [Pages CMS](https://pagescms.org) edits those files in this repository. Cloudflare Pages builds the site.
 
 The coming-soon pages are still the public site. No story is published yet. `src/content/stories/example.md` and `src/content/community/example.md` show the file format. Both are marked `draft: true`, so neither is built. `src/content/authors/example.md` is the same kind of example and is not listed.
 
@@ -29,6 +29,8 @@ Community board posts are a separate collection. They are labeled Community subm
 
 `public/_headers` and `public/_redirects` are copied into `dist`. `/development` and `/development/` redirect to `/growth-housing/` with status 301.
 
+See [LAUNCH.md](LAUNCH.md) for the full launch list and the items waiting on the owner.
+
 ## Launch checklist
 
 The preview asks crawlers not to index it. Both of these have to change before the site should be indexed:
@@ -38,7 +40,7 @@ The preview asks crawlers not to index it. Both of these have to change before t
 
 Also at launch:
 
-- Set `origin` in `site.config.json` to `https://ranchocordovanews.org` (no trailing slash). The imported site still uses `https://ranchocordovanews.net` as its canonical origin, so the built pages match that site until this change.
+- `origin` in `site.config.json` is `https://ranchocordovanews.org` (no trailing slash). ranchocordovanews.net redirects to it, and that redirect is not set in this repo.
 - In the Cloudflare Pages project, add the custom domain `ranchocordovanews.org`.
 
 Leave `robots.txt` allowing crawling, so a crawler can see the robots tag. This repository does not change DNS.

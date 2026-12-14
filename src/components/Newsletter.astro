@@ -1,13 +1,15 @@
 ---
 interface Props {
   id: string;
+  heading?: string;
 }
-const { id } = Astro.props;
+const { id, heading = 'Newsletter launching soon' } = Astro.props;
 ---
+<!-- NEWSLETTER PROVIDER: not chosen yet. When one is, add its action and method="post" to this form, remove the disabled attributes, and update the notice text. See LAUNCH.md. -->
 <form class="newsletter" aria-labelledby={id}>
-  <h2 id={id}>Newsletter launching soon</h2>
-  <p>No list is open. This form does not send mail or store an address.</p>
+  <h2 id={id}>{heading}</h2>
+  <p>Signups open at launch. No list is open yet. This form does not send mail or store an address.</p>
   <label for={`${id}-email`}>Email</label>
   <input id={`${id}-email`} name="email" type="email" autocomplete="email" disabled>
-  <button type="submit" disabled>Newsletter launching soon</button>
+  <button type="submit" disabled>Signups open at launch</button>
 </form>
